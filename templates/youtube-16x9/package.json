@@ -1,0 +1,17 @@
+{
+  "name": "ai-motion-youtube-16x9-starter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preview": "npx --yes hyperframes@0.9.102 preview",
+    "render": "npx --yes hyperframes@0.9.102 render",
+    "qa": "node qa_frames.mjs index.html"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.52.0"
+  }
+}

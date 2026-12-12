@@ -1,0 +1,156 @@
+:root {
+  --accent: #f16220;
+  --accent-deep: #cc4a10;
+  --accent-soft: rgba(241, 98, 32, 0.18);
+  --ink: #1b1a15;
+  --ink-card: #2b2a25;
+  --ink-stroke: #0c0b07;
+  --paper: #e8e4d4;
+  --paper-warm: #dbd5c1;
+  --muted: #a49f91;
+  --line-dark: rgba(12, 11, 7, 0.85);
+  --line-light: rgba(232, 228, 212, 0.22);
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Stepped halftone feel on warm cream and olive-graphite */
+.bg-paper-dots {
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(27, 26, 21, 0.22) 2px, transparent 2px);
+  background-size: 20px 20px;
+}
+
+.bg-paper-grid {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(to right, rgba(27, 26, 21, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(27, 26, 21, 0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-dark-matrix {
+  background-color: var(--ink);
+  background-image: radial-gradient(rgba(232, 228, 212, 0.16) 2.2px, transparent 2.2px);
+  background-size: 16px 16px;
+}
+
+.stage-3d {
+  perspective: 1600px;
+  transform-style: preserve-3d;
+}
+
+.layer-3d {
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+/* Signature bold 3.5px ink stroke + tactile graphic-novel drop shadow */
+.card-dark {
+  background: var(--ink-card);
+  color: var(--paper);
+  border-radius: 26px;
+  border: 3.5px solid var(--ink-stroke);
+  box-shadow: 10px 14px 0 rgba(12, 11, 7, 0.48);
+}
+
+.card-paper {
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 26px;
+  border: 3.5px solid var(--ink-stroke);
+  box-shadow: 10px 14px 0 rgba(12, 11, 7, 0.28);
+}
+
+.card-accent {
+  background: var(--accent);
+  color: var(--paper);
+  border-radius: 26px;
+  border: 3.5px solid var(--ink-stroke);
+  box-shadow: 10px 14px 0 rgba(12, 11, 7, 0.36);
+}
+
+.folder-tabs {
+  display: inline-flex;
+  gap: 8px;
+  margin-bottom: -3px;
+  padding-left: 24px;
+}
+
+.folder-tab {
+  min-width: 82px;
+  height: 52px;
+  padding: 0 22px;
+  border-radius: 14px 14px 0 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  font-weight: 800;
+  background: var(--paper-warm);
+  color: var(--ink);
+  border: 3.5px solid var(--ink-stroke);
+  border-bottom: none;
+}
+
+.folder-tab.is-active {
+  background: var(--ink-card);
+  color: var(--accent);
+}
+
+.pill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 24px;
+  border-radius: 999px;
+  font-size: 36px;
+  font-weight: 700;
+  white-space: nowrap;
+  border: 2.5px solid currentColor;
+}
+
+.headline-tight {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.96;
+}
+
+.serif-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+}
+
+.bar-col {
+  border-radius: 20px 20px 8px 8px;
+  background: var(--accent);
+  border: 3px solid var(--ink-stroke);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 20px;
+}
+
+.bar-col.is-muted {
+  background: #bdb7a5;
+  border: 3px solid var(--ink-stroke);
+}

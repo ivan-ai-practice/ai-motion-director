@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Motion Director · YouTube 16:9 2.5D Starter</title>
+    <script>
+      window.__timelines = window.__timelines || {};
+    </script>
+    <script src="./node_modules/gsap/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="./theme/theme.css" />
+    <style>
+      html,
+      body,
+      #main-composition {
+        width: 1920px;
+        height: 1080px;
+      }
+
+      #main-composition {
+        position: relative;
+        overflow: hidden;
+        background: var(--ink);
+      }
+
+      #bg-comp,
+      #aroll-comp,
+      #motion-comp {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+      }
+
+      #bg-comp {
+        z-index: 1;
+        overflow: hidden;
+      }
+
+      #bg-plane {
+        position: absolute;
+        inset: -12%;
+      }
+
+      #aroll-comp {
+        z-index: 10;
+        perspective: 1800px;
+      }
+
+      #aroll-wrap {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        transform-origin: center center;
+        will-change: transform, border-radius;
+      }
+
+      #aroll-video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      #aroll-video.is-missing {
+        display: none;
+      }
+
+      #aroll-dim {
+        position: absolute;
+        inset: 0;
+        background: rgba(20, 20, 20, 0);
+        pointer-events: none;
+      }
+
+      #motion-comp {
+        z-index: 50;
+        pointer-events: none;
+      }
+
+      .safe-stage {
+        position: absolute;
+        inset: 80px;
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 44px;
+        align-items: center;
+      }
+
+      .demo-card {
+        padding: 48px;
+      }
+
+      .demo-big {
+        font-size: 164px;
+        font-weight: 800;
+        letter-spacing: -0.05em;
+        line-height: 0.9;
+        color: var(--paper);
+      }
+
+      .demo-sub {
+        font-size: 42px;
+        color: var(--muted);
+        margin: 18px 0 0 0;
+      }
+
+      .bars-card {
+        padding: 44px;
+      }
+
+      .bars-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+        align-items: end;
+        height: 360px;
+      }
+
+      .bar-wrap {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .bar-val {
+        font-size: 42px;
+        font-weight: 800;
+        color: var(--ink);
+      }
+
+      .bar-wrap .bar-col {
+        width: 100%;
+        transform-origin: center bottom;
+        color: var(--paper);
+        font-size: 38px;
+        font-weight: 700;
+      }
+
+      .bar-lbl {
+        font-size: 36px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Replace data-duration="6" with the exact duration of your input.mp4 -->
+    <div
+      id="main-composition"
+      data-composition-id="main-video"
+      data-start="0"
+      data-duration="6"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div
+        id="bg-comp"
+        data-composition-id="bg-layer"
+        data-start="0"
+        data-duration="6"
+        data-width="1920"
+        data-height="1080"
+        data-track-index="1"
+      >
+        <div id="bg-plane" class="bg-paper-dots"></div>
+        <script>
+          (function () {
+            const tl = gsap.timeline({ paused: true });
+            tl.to("#bg-plane", { x: -30, y: -16, duration: 6, ease: "none" }, 0);
+            window.__timelines["bg-layer"] = tl;
+          })();
+        </script>
+      </div>
+
+      <div
+        id="aroll-comp"
+        data-composition-id="aroll-layer"
+        data-start="0"
+        data-duration="6"
+        data-width="1920"
+        data-height="1080"
+        data-track-index="10"
+      >
+        <div id="aroll-wrap">
+          <video
+            id="aroll-video"
+            src="input.mp4"
+            playsinline
+            data-has-audio="true"
+            data-start="0"
+            data-duration="6"
+            data-track-index="1"
+            onerror="this.classList.add('is-missing')"
+          ></video>
+          <div id="aroll-dim"></div>
+        </div>
+        <script>
+          (function () {
+            const tl = gsap.timeline({ paused: true });
+            window.__timelines["aroll-layer"] = tl;
+          })();
+        </script>
+      </div>
+
+      <div
+        id="motion-comp"
+        class="stage-3d"
+        data-composition-id="motion-layer"
+        data-start="0"
+        data-duration="6"
+        data-width="1920"
+        data-height="1080"
+        data-track-index="50"
+      >
+        <div class="safe-stage" id="stage">
+          <div class="layer-3d" id="leftCol">
+            <div class="folder-tabs">
+              <div class="folder-tab is-active">01</div>
+              <div class="folder-tab">02</div>
+              <div class="folder-tab">03</div>
+            </div>
+            <div class="card-dark demo-card">
+              <div class="demo-big" id="statVal16">17%</div>
+              <p class="demo-sub">
+                2.5D YouTube <span class="serif-italic" style="color: var(--paper)">starter scene</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="card-paper bars-card layer-3d" id="rightCol">
+            <div class="bars-grid">
+              <div class="bar-wrap">
+                <span class="bar-val">12%</span>
+                <div class="bar-col is-muted" id="b1" style="height: 110px"></div>
+                <span class="bar-lbl">Raw</span>
+              </div>
+              <div class="bar-wrap">
+                <span class="bar-val">19%</span>
+                <div class="bar-col" id="b2" style="height: 185px">↑</div>
+                <span class="bar-lbl">2D</span>
+              </div>
+              <div class="bar-wrap">
+                <span class="bar-val" style="color: var(--accent)">29%</span>
+                <div class="bar-col" id="b3" style="height: 270px">↑</div>
+                <span class="bar-lbl">2.5D</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <script>
+          (function () {
+            const tl = gsap.timeline({ paused: true });
+            const counter = { val: 17 };
+            const statEl = document.getElementById("statVal16");
+
+            gsap.set("#leftCol", { rotationY: 6, opacity: 1 });
+            gsap.set("#rightCol", { rotationY: -6, y: 30, opacity: 0 });
+            gsap.set(["#b1", "#b2", "#b3"], { scaleY: 0 });
+
+            tl.to("#leftCol", { rotationY: 2, duration: 2.5, ease: "power2.out" }, 0);
+            tl.to(
+              counter,
+              {
+                val: 29,
+                duration: 1.5,
+                ease: "power3.out",
+                onUpdate: () => {
+                  statEl.textContent = Math.round(counter.val) + "%";
+                },
+              },
+              0.3
+            );
+            tl.to("#rightCol", { y: 0, opacity: 1, rotationY: -2, duration: 0.6, ease: "power3.out" }, 1.1);
+            tl.to("#b1", { scaleY: 1, duration: 0.45, ease: "power3.out" }, 1.45);
+            tl.to("#b2", { scaleY: 1, duration: 0.5, ease: "power3.out" }, 1.65);
+            tl.to("#b3", { scaleY: 1, duration: 0.65, ease: "back.out(1.4)" }, 1.85);
+
+            window.__timelines["motion-layer"] = tl;
+          })();
+        </script>
+      </div>
+
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          window.__timelines["main-video"] = tl;
+        })();
+      </script>
+    </div>
+  </body>
+</html>
