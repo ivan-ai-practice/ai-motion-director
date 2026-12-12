@@ -5,7 +5,7 @@
 <h1 align="center">AI Motion Director</h1>
 
 <p align="center">
-  A complete open-source AI Motion System for energetic 2.5D motion graphics over live video (Shorts 9:16 &amp; YouTube 16:9) on HTML, GSAP, and HyperFrames — with 4 built-in design systems, Pinterest theme generator, reference video deconstructor, 12 motion principles, and an independent Critic Agent QA gate.
+  A complete open-source <strong>HyperFrames-native</strong> AI Motion System for pro YouTube 16:9 &amp; Shorts 9:16 motion graphics — with sub-compositions, native shutter motion blur, <code>CustomEase</code> + <code>DrawSVG</code> core kit, 30° SVG isometry, local Cyrillic+Latin OFL fonts, studio micro-SFX, 4 built-in design systems, reference video deconstructor, and 2-Layer QA (<code>hyperframes check</code> + Critic Agent).
 </p>
 
 <p align="center">
@@ -22,12 +22,14 @@
 
 ---
 
-## Live Output from the Built-in 3-Act Starter
+## Live Output from the Built-in HyperFrames-Native 3-Act Starter
 
-This 18 fps GIF is rendered directly from `templates/shorts-9x16/index.html` using the `signal-orange` theme and **12 Principles of Motion Graphics** (`#cam` dolly push-ins, signal-orange world wipe, overlapping 2.5D layers, live counter, and expressive bar climax — zero external video required to test your setup):
+This 20 fps GIF is transcoded directly from a real `hyperframes render` of `templates/shorts-9x16/` (`signal-orange` theme, `data-motion-blur="on"`, 3 mounted `compositions/*.html` scenes, `CustomEase`, `DrawSVG`, seek-safe odometer drum, `clip-path` bar reveals, 24 fps 35mm grain, and native `<audio>` SFX track — **0 errors on `hyperframes check`**):
 
 <p align="center">
-  <img src="./assets/demo-shorts.gif" alt="Live 2.5D Shorts starter rendered directly from templates/shorts-9x16/index.html" width="320" />
+  <img src="./assets/demo-shorts.gif" alt="Live HyperFrames-native Shorts starter rendered directly from templates/shorts-9x16" width="320" />
+  <br />
+  <sub><em>Intentional YouTube Shorts / Reels right-rail safe zone (right 192px &amp; bottom 440px reserved for platform icons &amp; captions).</em></sub>
 </p>
 
 ---
@@ -62,18 +64,27 @@ Switch the entire visual identity of any video with a single `--theme` flag — 
 
 ---
 
-## Automated 4-Rule QA Gate + Independent Critic
+## Built-in HyperFrames-Native Pro Toolkit (`v3.0`)
+
+- **Official HyperFrames Architecture (`references/hyperframes-contract.md`):** Thin root `index.html` + modular `<template>` sub-compositions (`compositions/*.html`), `data-fps="30"`, `data-composition-variables` (live re-branding in HyperFrames Studio & batch `--variables`), `data-motion-blur="on"`, and native `<audio>` SFX tracks timed `+1 frame` after visual hits.
+- **Core Craft Kit (`core/`):** `motion-kit.js` (`CustomEase` curves `hfSnap`/`hfHit`/`hfWhip`/`hfSpring`/`hfCam`, seek-safe `odometer` & `countUp`, `drawAccent`, `impactRecoil`, `sheen`, 24 fps deterministic `initGrain`), `cinema-optics.css` (1px optical softbox bevels, smoked glass, 3-layer shadows, `.fx-homogenize`, `.fx-focal-blur`, `.hf-video-frame` render rules), and `iso-primitives.js` (procedural 30° SVG isometry & Bezier connector arcs).
+- **Offline Assets Included (`assets/`):** Local OFL Latin + Cyrillic `.woff2` fonts (`Manrope`, `Unbounded`) + 5 dry studio micro-SFX WAVs (`whoosh`, `pop`, `click`, `tick`, `paper`).
+- **2-Layer Verification (`npm run check` + Independent Critic):** Official `hyperframes check --snapshots --at-transitions` + declarative `index.motion.json` (`appearsBy`, `staysInFrame`, `keepsMoving`), checking lint, runtime, layout/safe-zones, WCAG AA contrast, readability holds, and native audio — followed by `npx hyperframes snapshot --review` + the independent `motion-critic` subagent.
+
+---
+
+## Automated 7-Layer HyperFrames Check + Independent Critic
 
 <p align="center">
   <img src="./assets/en/safe-zones.png" alt="Shorts 9:16 Safe Zones and Automated QA Gate" width="100%" />
 </p>
 
-Every scaffolded project includes `npm run qa` (`qa_frames.mjs`), which launches headless Chromium and enforces:
-- `0` console or missing-asset errors, and `0` external CDN requests
-- `0` text nodes leaking outside `.safe-stage` (Shorts dead zones: top `220px`, bottom `420px`, right `160px`, left `64px`)
-- `0` readable text nodes below `36px`
-- `0` CSS `filter: blur(...)` animations inside `preserve-3d`
-- Exports control PNGs into `qa_frames/` for the independent **`motion-critic`** subagent (`references/critic-agent.md`) to review before `npm run render`
+Every scaffolded project ships with `index.motion.json`, `npm run check`, and `npm run qa`, verifying all 7 HyperFrames gates before export:
+- `0` lint & runtime errors (`fromTo`, `immediateRender: false`, sub-composition wiring, local assets)
+- `0` layout collisions, text overlaps, or safe-zone leaks
+- `0` `index.motion.json` failures (`appearsBy`, `staysInFrame`, `keepsMoving` — zero dead air)
+- WCAG AA contrast (`>= 3:1` for large text) and readability holds (`>= 2.0s` closing payoff)
+- Native `<audio>` SFX mix validation + transition PNG snapshots exported into `qa_frames/` for the independent **`motion-critic`** subagent (`references/critic-agent.md`)
 
 ---
 

@@ -1,643 +1,126 @@
 <!doctype html>
-<html lang="en">
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"kicker","type":"string","label":"Act 1 Kicker","default":"01 / HYPERFRAMES"},
+    {"id":"headline-top","type":"string","label":"Hook Line 1","default":"MOTION"},
+    {"id":"headline-bot","type":"string","label":"Hook Line 2","default":"THAT HITS"},
+    {"id":"stat-delta","type":"string","label":"Stat Delta","default":"+17 pts"},
+    {"id":"badge-label","type":"string","label":"Payoff Badge","default":"2.5D KIT"}
+  ]'
+>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AI Motion Director · Shorts 9:16 2.5D Dynamic Starter</title>
+    <title>AI Motion Director v3 · Shorts 9:16 (HyperFrames-Native)</title>
     <script>
       window.__timelines = window.__timelines || {};
     </script>
-    <script src="./node_modules/gsap/dist/gsap.min.js"></script>
-    <!-- Active theme tokens & components (swapped automatically by scripts/new-project.sh --theme) -->
-    <link rel="stylesheet" href="./theme/theme.css" />
+    <script src="node_modules/gsap/dist/gsap.min.js"></script>
+    <script src="node_modules/gsap/dist/CustomEase.min.js"></script>
+    <script src="node_modules/gsap/dist/DrawSVGPlugin.min.js"></script>
+    <script src="core/motion-kit.js"></script>
+    <link rel="stylesheet" href="assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="core/cinema-optics.css" />
+    <link rel="stylesheet" href="theme/theme.css" />
     <style>
       html,
       body,
-      #main-composition {
+      #root {
         width: 1080px;
         height: 1920px;
       }
 
-      #main-composition {
+      #root {
         position: relative;
         overflow: hidden;
         background: var(--ink);
       }
 
-      #bg-comp,
-      #aroll-comp,
-      #motion-comp {
+      .scene-slot {
         position: absolute;
         inset: 0;
         width: 1080px;
         height: 1920px;
       }
-
-      #bg-comp {
-        z-index: 1;
-        overflow: hidden;
-      }
-
-      /* Dual oversized worlds for seamless color-world switches during camera dolly & tilt */
-      #bg-dark,
-      #bg-paper {
-        position: absolute;
-        inset: -16%;
-        transform-origin: center center;
-        will-change: transform, opacity;
-      }
-
-      #bg-paper {
-        opacity: 0;
-      }
-
-      /* Subtle warm radial ember light on dark world */
-      .dark-ember {
-        position: absolute;
-        inset: 0;
-        background: radial-gradient(circle at 52% 48%, rgba(255, 77, 21, 0.24) 0%, transparent 62%);
-      }
-
-      #aroll-comp {
-        z-index: 10;
-        perspective: 1600px;
-      }
-
-      #aroll-wrap {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        overflow: hidden;
-        transform-origin: center top;
-        will-change: transform, border-radius;
-      }
-
-      #aroll-video {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-      }
-
-      #aroll-video.is-missing {
-        display: none;
-      }
-
-      #aroll-dim {
-        position: absolute;
-        inset: 0;
-        background: rgba(20, 20, 20, 0);
-        pointer-events: none;
-      }
-
-      #motion-comp {
-        z-index: 50;
-        pointer-events: none;
-        overflow: hidden;
-      }
-
-      /* Safe zone for Shorts/Reels 9:16: top 220, bottom 420, right 160, left 64 */
-      .safe-stage {
-        position: absolute;
-        top: 220px;
-        left: 64px;
-        right: 160px;
-        bottom: 420px;
-      }
-
-      /* Virtual 2.5D camera rig inside .safe-stage (padding guarantees zero clipping even at 1.08x dolly!) */
-      #cam {
-        position: absolute;
-        inset: 38px 34px;
-        transform-origin: center center;
-        perspective: 1600px;
-        transform-style: preserve-3d;
-        will-change: transform;
-      }
-
-      /* Full-frame kinetic orange wipe curtain between Act 1 (Dark) and Act 2 (Paper) */
-      #wipeCurtain {
-        position: absolute;
-        inset: -20%;
-        background: var(--accent);
-        z-index: 90;
-        transform-origin: center center;
-        will-change: transform, opacity;
-        pointer-events: none;
-      }
-
-      /* ==================== ACT 1: BOLD KINETIC HOOK ==================== */
-      #act1 {
-        position: absolute;
-        inset: 0;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 28px;
-        transform-style: preserve-3d;
-      }
-
-      .hook-top-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-
-      .hook-kicker {
-        font-size: 36px;
-        font-weight: 800;
-        color: var(--accent);
-        letter-spacing: 0.06em;
-      }
-
-      .hook-title-wrap {
-        overflow: hidden;
-      }
-
-      .hook-line {
-        font-size: 132px;
-        font-weight: 800;
-        letter-spacing: -0.05em;
-        line-height: 0.92;
-        color: var(--paper);
-      }
-
-      .hook-line.is-accent {
-        color: var(--accent);
-      }
-
-      .hook-sub {
-        font-size: 42px;
-        line-height: 1.2;
-        color: var(--muted);
-        margin: 4px 0 0 0;
-      }
-
-      .hook-led-box {
-        padding: 26px 28px;
-        border-radius: 26px;
-        background: var(--ink-card);
-        border: 1.5px solid var(--line-light);
-        box-shadow: 0 28px 60px rgba(0, 0, 0, 0.48);
-      }
-
-      .led-matrix {
-        display: grid;
-        grid-template-columns: repeat(14, 1fr);
-        gap: 8px;
-      }
-
-      .led-dot {
-        width: 100%;
-        aspect-ratio: 1;
-        border-radius: 5px;
-        background: rgba(244, 243, 239, 0.11);
-        transform-origin: center center;
-      }
-
-      .led-dot.is-lit {
-        background: var(--accent);
-      }
-
-      /* ==================== ACT 2 & 3: 2.5D FOLDER + HERO BARS ==================== */
-      #world2 {
-        position: absolute;
-        inset: 0;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 28px;
-        transform-style: preserve-3d;
-      }
-
-      .folder-stack {
-        position: relative;
-        width: 100%;
-        transform-style: preserve-3d;
-      }
-
-      .fan-layer {
-        position: absolute;
-        inset: 68px 10px 0 10px;
-        border-radius: 30px;
-        background: var(--accent);
-        pointer-events: none;
-        z-index: 0;
-      }
-
-      .folder-tabs {
-        position: relative;
-        z-index: 2;
-      }
-
-      .stat-card {
-        position: relative;
-        padding: 36px 36px 32px;
-        z-index: 2;
-      }
-
-      .stat-kicker {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 18px;
-      }
-
-      .stat-index {
-        font-size: 36px;
-        font-weight: 700;
-        color: var(--muted);
-      }
-
-      .stat-row {
-        display: flex;
-        align-items: baseline;
-        gap: 16px;
-        margin-bottom: 10px;
-      }
-
-      .stat-big {
-        font-size: 138px;
-        font-weight: 800;
-        letter-spacing: -0.05em;
-        line-height: 0.92;
-        color: var(--paper);
-      }
-
-      .stat-delta {
-        font-size: 46px;
-        font-weight: 800;
-        color: var(--accent);
-      }
-
-      .stat-sub {
-        font-size: 38px;
-        line-height: 1.2;
-        color: var(--paper);
-        margin: 0 0 22px 0;
-      }
-
-      .mini-led {
-        display: grid;
-        grid-template-columns: repeat(14, 1fr);
-        gap: 7px;
-        padding-top: 14px;
-        border-top: 1.5px solid var(--line-light);
-      }
-
-      .bars-card {
-        padding: 34px 36px 36px;
-        position: relative;
-      }
-
-      .bars-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 18px;
-      }
-
-      .bars-title {
-        font-size: 42px;
-        margin: 0;
-        color: var(--ink);
-      }
-
-      .bars-badge {
-        padding: 8px 20px;
-        border-radius: 999px;
-        background: var(--accent);
-        color: var(--paper);
-        font-size: 36px;
-        font-weight: 800;
-        white-space: nowrap;
-      }
-
-      .bars-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 20px;
-        align-items: end;
-        height: 296px;
-      }
-
-      .bar-wrap {
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-end;
-        align-items: center;
-        gap: 10px;
-      }
-
-      .bar-val {
-        font-size: 38px;
-        font-weight: 800;
-        color: var(--ink);
-      }
-
-      .bar-wrap .bar-col {
-        width: 100%;
-        transform-origin: center bottom;
-        color: var(--paper);
-        font-size: 36px;
-        font-weight: 700;
-      }
-
-      .bar-lbl {
-        font-size: 36px;
-        font-weight: 600;
-        color: var(--muted);
-      }
     </style>
   </head>
   <body>
-    <!-- Replace data-duration="6" with the exact duration of your input.mp4 -->
     <div
-      id="main-composition"
-      data-composition-id="main-video"
+      id="root"
+      data-composition-id="main"
       data-start="0"
-      data-duration="6"
+      data-duration="7.0"
       data-width="1080"
       data-height="1920"
+      data-fps="30"
+      data-motion-blur="on"
+      data-motion-blur-shutter="180"
     >
-      <!-- Dual-world oversized background layer (Carbon Dark -> Warm Paper Dot Grid) -->
+      <!--
+        Optional talking-head A-roll (uncomment after placing assets/input.mp4):
+        <div class="hf-video-frame" style="z-index: 1">
+          <video id="aroll-video" class="clip" src="assets/input.mp4" data-start="0" data-duration="6.2" data-track-index="0" data-has-audio="true" playsinline></video>
+        </div>
+      -->
+
+      <!-- Act 1: Instant crisp Frame 0 hook + Object-Becomes-World transition -->
       <div
-        id="bg-comp"
-        data-composition-id="bg-layer"
+        id="act1-hook"
+        class="scene-slot clip"
+        style="z-index: 10"
+        data-composition-id="act1-hook"
+        data-composition-src="compositions/act1-hook.html"
         data-start="0"
-        data-duration="6"
-        data-width="1080"
-        data-height="1920"
+        data-duration="2.0"
         data-track-index="1"
-      >
-        <div id="bg-dark" class="bg-dark-matrix">
-          <div class="dark-ember"></div>
-        </div>
-        <div id="bg-paper" class="bg-paper-dots"></div>
-        <script>
-          (function () {
-            const tl = gsap.timeline({ paused: true });
-            // Continuous living counter-parallax across all 6 seconds
-            tl.to("#bg-dark", { x: -42, y: -28, scale: 1.07, duration: 2.0, ease: "none" }, 0);
-            tl.set("#bg-paper", { opacity: 1 }, 1.82);
-            tl.set("#bg-dark", { opacity: 0 }, 1.86);
-            tl.fromTo(
-              "#bg-paper",
-              { x: 24, y: 24, scale: 1.02 },
-              { x: -38, y: -32, scale: 1.08, duration: 4.18, ease: "none" },
-              1.82
-            );
-            window.__timelines["bg-layer"] = tl;
-          })();
-        </script>
-      </div>
-
-      <!-- Optional source video + audio layer -->
-      <div
-        id="aroll-comp"
-        data-composition-id="aroll-layer"
-        data-start="0"
-        data-duration="6"
+        data-track-kind="graphics"
         data-width="1080"
         data-height="1920"
-        data-track-index="10"
-      >
-        <div id="aroll-wrap">
-          <video
-            id="aroll-video"
-            src="input.mp4"
-            playsinline
-            data-has-audio="true"
-            data-start="0"
-            data-duration="6"
-            data-track-index="1"
-            onerror="this.classList.add('is-missing')"
-          ></video>
-          <div id="aroll-dim"></div>
-        </div>
-        <script>
-          (function () {
-            const tl = gsap.timeline({ paused: true });
-            window.__timelines["aroll-layer"] = tl;
-          })();
-        </script>
-      </div>
+      ></div>
 
-      <!-- Dynamic 3-Act 2.5D Motion Layer with Virtual Camera (#cam) -->
+      <!-- Act 2: Seamless orange wipe settle -> tactile bevelled folder + Odometer + DrawSVG curve -->
       <div
-        id="motion-comp"
-        data-composition-id="motion-layer"
-        data-start="0"
-        data-duration="6"
+        id="act2-proof"
+        class="scene-slot clip"
+        style="z-index: 10"
+        data-composition-id="act2-proof"
+        data-composition-src="compositions/act2-proof.html"
+        data-start="2.0"
+        data-duration="2.1"
+        data-track-index="1"
+        data-track-kind="graphics"
         data-width="1080"
         data-height="1920"
-        data-track-index="50"
-      >
-        <div id="wipeCurtain"></div>
+      ></div>
 
-        <div class="safe-stage" id="stage">
-          <div id="cam">
-            <!-- ACT 1 (0.0 -> 1.85s): Bold Kinetic Typography + Continuous Ripple LED Wave -->
-            <div id="act1">
-              <div class="hook-top-row" id="hookTop">
-                <span class="pill-tag" style="color: var(--paper)">12 PRINCIPLES</span>
-                <span class="hook-kicker">01 / 03</span>
-              </div>
+      <!-- Act 3: Carried-over KPI chip + non-squashed bar comparison + physical recoil + payoff -->
+      <div
+        id="act3-payoff"
+        class="scene-slot clip"
+        style="z-index: 10"
+        data-composition-id="act3-payoff"
+        data-composition-src="compositions/act3-payoff.html"
+        data-start="4.1"
+        data-duration="2.9"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
 
-              <div class="hook-title-wrap">
-                <div class="hook-line" id="hLine1">MOTION</div>
-              </div>
-              <div class="hook-title-wrap">
-                <div class="hook-line is-accent" id="hLine2">THAT HITS</div>
-              </div>
-
-              <p class="hook-sub" id="hookSub">
-                Real <span class="serif-italic" style="color: var(--paper)">camera energy</span> in 2.5D
-              </p>
-
-              <div class="hook-led-box layer-3d" id="hookLedBox">
-                <div class="led-matrix" id="hookLed"></div>
-              </div>
-            </div>
-
-            <!-- ACT 2 & ACT 3 (1.85 -> 6.0s): Warm Paper World · 2.5D Folder Stack + Climax Bars -->
-            <div id="world2">
-              <div class="folder-stack layer-3d" id="act2">
-                <div class="fan-layer" id="fan1" style="opacity: 0.30"></div>
-                <div class="fan-layer" id="fan2" style="opacity: 0.16"></div>
-                <div class="folder-tabs">
-                  <div class="folder-tab is-active" id="tab1">01</div>
-                  <div class="folder-tab" id="tab2">02</div>
-                  <div class="folder-tab" id="tab3">03</div>
-                </div>
-                <div class="card-dark stat-card">
-                  <div class="stat-kicker">
-                    <span class="pill-tag" style="color: var(--paper)">2.5D DEPTH</span>
-                    <span class="stat-index">9:16 SAFE</span>
-                  </div>
-                  <div class="stat-row">
-                    <span class="stat-big" id="statVal">12%</span>
-                    <span class="stat-delta" id="statDelta">+17 pts</span>
-                  </div>
-                  <p class="stat-sub">
-                    Dynamic <span class="serif-italic">editorial</span> lift
-                  </p>
-                  <div class="mini-led" id="miniLed"></div>
-                </div>
-              </div>
-
-              <div class="card-paper bars-card layer-3d" id="act3">
-                <div class="bars-head">
-                  <h2 class="headline-tight bars-title">
-                    Retention <span style="color: var(--accent)">↗</span>
-                  </h2>
-                  <span class="bars-badge" id="winBadge">2.5D</span>
-                </div>
-                <div class="bars-grid">
-                  <div class="bar-wrap">
-                    <span class="bar-val" id="v1">12%</span>
-                    <div class="bar-col is-muted" id="bar1" style="height: 70px"></div>
-                    <span class="bar-lbl">Raw</span>
-                  </div>
-                  <div class="bar-wrap">
-                    <span class="bar-val" id="v2">19%</span>
-                    <div class="bar-col" id="bar2" style="height: 126px">↑</div>
-                    <span class="bar-lbl">2D</span>
-                  </div>
-                  <div class="bar-wrap">
-                    <span class="bar-val" id="v3" style="color: var(--accent)">29%</span>
-                    <div class="bar-col" id="bar3" style="height: 178px">↑</div>
-                    <span class="bar-lbl">2.5D</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <script>
-          (function () {
-            function buildLed(container, cols, rows, pattern) {
-              for (let r = rows - 1; r >= 0; r--) {
-                for (let c = 0; c < cols; c++) {
-                  const d = document.createElement("div");
-                  d.className = "led-dot" + (r < pattern[c] ? " is-lit" : "");
-                  container.appendChild(d);
-                }
-              }
-            }
-
-            buildLed(document.getElementById("hookLed"), 14, 4, [1, 2, 4, 3, 4, 2, 3, 4, 3, 2, 4, 3, 2, 1]);
-            buildLed(document.getElementById("miniLed"), 14, 3, [1, 2, 3, 2, 3, 1, 2, 3, 2, 3, 2, 1, 2, 3]);
-
-            const tl = gsap.timeline({ paused: true });
-            const counter = { val: 12 };
-            const statEl = document.getElementById("statVal");
-
-            // ===== INITIAL STATE (t = 0 is bold & alive, zero blank frame) =====
-            gsap.set("#wipeCurtain", { xPercent: -135, skewX: -12, opacity: 1 });
-            gsap.set("#cam", { scale: 0.96, y: 0, rotationZ: 0 });
-            gsap.set("#act1", { opacity: 1, y: 0, rotationX: 0, scale: 1 });
-            gsap.set("#hLine1", { y: 0, opacity: 1 });
-            gsap.set("#hLine2", { y: 42, opacity: 0.2 });
-            gsap.set("#hookSub", { y: 20, opacity: 0 });
-            gsap.set("#hookLedBox", { y: 36, rotationX: -14, rotationY: -8, opacity: 0 });
-
-            gsap.set("#world2", { opacity: 0, pointerEvents: "none" });
-            gsap.set("#act2", { y: 120, rotationY: -16, rotationX: 12, scale: 0.92, opacity: 0 });
-            gsap.set("#fan1", { x: 8, y: -6, rotation: 1, z: -25 });
-            gsap.set("#fan2", { x: 16, y: -12, rotation: 2, z: -50 });
-            gsap.set("#act3", { y: 140, rotationX: -14, scale: 0.92, opacity: 0 });
-            gsap.set(["#bar1", "#bar2", "#bar3"], { scaleY: 0 });
-            gsap.set("#winBadge", { scale: 0.7, opacity: 0 });
-
-            // ===== ACT 1 (0.0 -> 1.85s): KINETIC SLAM + CONTINUOUS DOLLY PUSH-IN =====
-            tl.to("#cam", { scale: 1.05, y: -10, duration: 1.55, ease: "power1.inOut" }, 0);
-            tl.to("#hLine2", { y: 0, opacity: 1, duration: 0.34, ease: "expo.out" }, 0.08);
-            tl.to("#hookSub", { y: 0, opacity: 1, duration: 0.32, ease: "power3.out" }, 0.24);
-            tl.to("#hookLedBox", { y: 0, rotationX: 2, rotationY: 4, opacity: 1, duration: 0.55, ease: "back.out(1.4)" }, 0.3);
-            tl.fromTo(
-              "#hookLed .led-dot.is-lit",
-              { scale: 0.3, opacity: 0.2 },
-              { scale: 1, opacity: 1, duration: 0.32, stagger: { each: 0.014, from: "center" }, ease: "back.out(1.8)" },
-              0.42
-            );
-            // Secondary living pulse on LED dots during Act 1 hold
-            tl.to("#hookLed .led-dot.is-lit", { scale: 0.75, duration: 0.22, yoyo: true, repeat: 1, stagger: { each: 0.012, from: "start" } }, 0.98);
-
-            // Anticipation wind-up -> Bold Signal-Orange Wipe Curtain into Warm Paper World!
-            tl.to("#act1", { scale: 0.94, rotationZ: -1.5, duration: 0.14, ease: "power2.in" }, 1.52);
-            tl.to("#wipeCurtain", { xPercent: 0, duration: 0.24, ease: "power3.in" }, 1.62);
-            tl.set("#act1", { opacity: 0 }, 1.84);
-            tl.set("#world2", { opacity: 1 }, 1.84);
-            tl.to("#wipeCurtain", { xPercent: 135, duration: 0.28, ease: "expo.out" }, 1.86);
-
-            // ===== ACT 2 (1.85 -> 3.65s): CURVED 2.5D ARC ENTRY + OVERLAPPING FAN + LIVE COUNTER =====
-            tl.fromTo("#cam", { scale: 0.96, y: 36 }, { scale: 1.05, y: 18, duration: 1.75, ease: "power1.inOut" }, 1.86);
-            tl.to("#act2", { y: 0, rotationY: 4, rotationX: -1, scale: 1, opacity: 1, duration: 0.52, ease: "expo.out" }, 1.88);
-            // Follow-through / Overlapping Action on fanned orange layers
-            tl.to("#fan1", { x: 24, y: -18, rotation: 3.2, duration: 0.65, ease: "back.out(1.4)" }, 1.98);
-            tl.to("#fan2", { x: 42, y: -32, rotation: 6.2, duration: 0.72, ease: "back.out(1.5)" }, 2.04);
-            // Live animated counter (Value Change) + LED ripple
-            tl.to(
-              counter,
-              {
-                val: 29,
-                duration: 1.05,
-                ease: "power3.out",
-                onUpdate: () => {
-                  statEl.textContent = Math.round(counter.val) + "%";
-                },
-              },
-              2.12
-            );
-            tl.fromTo(
-              "#miniLed .led-dot.is-lit",
-              { scale: 0.35, opacity: 0.25 },
-              { scale: 1, opacity: 1, duration: 0.35, stagger: { each: 0.014, from: "start" }, ease: "power3.out" },
-              2.15
-            );
-            // Tab click 01 -> 02 (reads active theme CSS variables cleanly)
-            const rootStyle = getComputedStyle(document.documentElement);
-            const cIdleBg = rootStyle.getPropertyValue("--paper-warm").trim() || "#EAE5D9";
-            const cIdleFg = rootStyle.getPropertyValue("--ink").trim() || "#141414";
-            const cActBg = rootStyle.getPropertyValue("--ink-card").trim() || "#1B1B1E";
-            const cActFg = rootStyle.getPropertyValue("--accent").trim() || "#FF4D15";
-
-            tl.to("#tab1", { backgroundColor: cIdleBg, color: cIdleFg, duration: 0.2 }, 2.75);
-            tl.to("#tab2", { backgroundColor: cActBg, color: cActFg, duration: 0.2 }, 2.75);
-
-            // ===== ACT 3 (3.55 -> 6.0s): CAMERA PAN + OBSCURATION + HERO BARS CLIMAX =====
-            // Recess Act 2 slightly back in 2.5D space (Staging & Obscuration) + Tab click 02 -> 03
-            tl.to("#tab2", { backgroundColor: cIdleBg, color: cIdleFg, duration: 0.2 }, 3.55);
-            tl.to("#tab3", { backgroundColor: cActBg, color: cActFg, duration: 0.2 }, 3.55);
-            tl.to("#act2", { scale: 0.94, rotationX: 7, rotationY: -3, opacity: 0.72, duration: 0.5, ease: "power3.out" }, 3.58);
-            tl.to("#cam", { y: -24, scale: 1.04, duration: 0.55, ease: "power3.out" }, 3.58);
-
-            // Hero Bar Card punches up with Expressive overshoot
-            tl.to("#act3", { y: 0, rotationX: 0, scale: 1, opacity: 1, duration: 0.52, ease: "back.out(1.35)" }, 3.64);
-            tl.to("#bar1", { scaleY: 1, duration: 0.36, ease: "power3.out" }, 3.92);
-            tl.to("#bar2", { scaleY: 1, duration: 0.42, ease: "power3.out" }, 4.08);
-            tl.to("#bar3", { scaleY: 1, duration: 0.56, ease: "back.out(1.55)" }, 4.24);
-            tl.to("#winBadge", { scale: 1, opacity: 1, duration: 0.36, ease: "back.out(1.8)" }, 4.55);
-
-            // Continuous living drift to final frame (zero dead air!)
-            tl.to("#act3", { rotationY: -4, rotationX: 2, duration: 1.45, ease: "power1.inOut" }, 4.55);
-            tl.to("#cam", { scale: 1.06, y: -30, duration: 1.45, ease: "none" }, 4.55);
-
-            window.__timelines["motion-layer"] = tl;
-          })();
-        </script>
-      </div>
-
-      <script>
-        (function () {
-          const tl = gsap.timeline({ paused: true });
-          window.__timelines["main-video"] = tl;
-        })();
-      </script>
+      <!-- Native HyperFrames SFX track (peaks timed +1 frame after visual impact) -->
+      <audio id="sfx-act1-open" class="clip" src="assets/sfx/tick.wav" data-start="0.11" data-duration="0.03" data-volume="0.46" data-track-index="2"></audio>
+      <audio id="sfx-act1-card" class="clip" src="assets/sfx/paper.wav" data-start="0.38" data-duration="0.22" data-volume="0.38" data-track-index="2"></audio>
+      <audio id="sfx-act1-expand" class="clip" src="assets/sfx/whoosh.wav" data-start="1.78" data-duration="0.28" data-volume="0.55" data-track-index="2"></audio>
+      <audio id="sfx-act2-tab" class="clip" src="assets/sfx/click.wav" data-start="2.35" data-duration="0.05" data-volume="0.45" data-track-index="2"></audio>
+      <audio id="sfx-act3-whip" class="clip" src="assets/sfx/whoosh.wav" data-start="3.94" data-duration="0.28" data-volume="0.52" data-track-index="2"></audio>
+      <audio id="sfx-act3-bar" class="clip" src="assets/sfx/pop.wav" data-start="4.68" data-duration="0.07" data-volume="0.58" data-track-index="2"></audio>
+      <audio id="sfx-act3-badge" class="clip" src="assets/sfx/tick.wav" data-start="4.86" data-duration="0.03" data-volume="0.48" data-track-index="2"></audio>
     </div>
+
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
   </body>
 </html>

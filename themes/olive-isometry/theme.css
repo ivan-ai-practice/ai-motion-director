@@ -1,17 +1,19 @@
 :root {
-  --accent: #f16220;
+  --accent: var(--color-accent, #f16220);
   --accent-deep: #cc4a10;
-  --accent-soft: rgba(241, 98, 32, 0.18);
-  --ink: #1b1a15;
+  --accent-soft: rgba(241, 98, 32, 0.2);
+  --ink: var(--color-ground, #1b1a15);
   --ink-card: #2b2a25;
   --ink-stroke: #0c0b07;
-  --paper: #e8e4d4;
+  --paper: var(--color-paper, #e8e4d4);
   --paper-warm: #dbd5c1;
   --muted: #a49f91;
   --line-dark: rgba(12, 11, 7, 0.85);
   --line-light: rgba(232, 228, 212, 0.22);
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-  --font-serif: Georgia, "Times New Roman", serif;
+  --font-display: "Unbounded", "Manrope", "Inter", sans-serif;
+  --font-sans: "Manrope", "Inter", sans-serif;
+  --font-serif: "Playfair Display", "EB Garamond", serif;
+  --font-mono: "JetBrains Mono", "Space Mono", monospace;
 }
 
 * {

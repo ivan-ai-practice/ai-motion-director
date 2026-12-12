@@ -39,11 +39,15 @@ copy_skill() {
   local dest="$1/$SKILL_NAME"
   mkdir -p "$dest"
   cp "$SCRIPT_DIR/SKILL.md" "$dest/"
-  rm -rf "$dest/references" "$dest/themes" "$dest/templates" "$dest/scripts"
+  rm -rf "$dest/references" "$dest/themes" "$dest/templates" "$dest/scripts" "$dest/core" "$dest/assets"
   cp -R "$SCRIPT_DIR/references" "$dest/"
   cp -R "$SCRIPT_DIR/themes" "$dest/"
   cp -R "$SCRIPT_DIR/templates" "$dest/"
   cp -R "$SCRIPT_DIR/scripts" "$dest/"
+  cp -R "$SCRIPT_DIR/core" "$dest/"
+  mkdir -p "$dest/assets"
+  cp -R "$SCRIPT_DIR/assets/fonts" "$dest/assets/"
+  cp -R "$SCRIPT_DIR/assets/sfx" "$dest/assets/"
   echo "Installed $SKILL_NAME -> $dest"
 }
 
@@ -59,10 +63,11 @@ alwaysApply: false
 
 # AI Motion Director (Cursor Rule)
 
-Follow the complete skill package installed in `.cursor/skills/ai-motion-director/`:
-1. Read `.cursor/skills/ai-motion-director/SKILL.md` and `.cursor/skills/ai-motion-director/references/best-practices.md`.
-2. For Mode 1 (custom theme from Pinterest references), read `.cursor/skills/ai-motion-director/references/design-system-generator.md`.
-3. For Mode 2 (2.5D motion over `input.mp4`), scaffold projects with `.cursor/skills/ai-motion-director/scripts/new-project.sh`, verify via `npm run qa`, and render via `npm run render`.
+Follow the complete HyperFrames-native skill package installed in `.cursor/skills/ai-motion-director/`:
+1. Read `.cursor/skills/ai-motion-director/SKILL.md`, `references/hyperframes-contract.md`, and `references/best-practices.md`.
+2. For Mode 1 (custom theme from Pinterest references), read `references/design-system-generator.md`.
+3. For Mode 2 (clone reference video motion), run `npx hyperframes measure` or `scripts/deconstruct_ref.sh`.
+4. For Mode 3 & 4 (build + 2-layer QA), scaffold with `scripts/new-project.sh`, verify via `npm run check` + independent critic on `npx hyperframes snapshot --review`, and render via `npm run render`.
 EOF
   echo "Installed Cursor rule -> $rules_dir/ai-motion-director.mdc"
 }

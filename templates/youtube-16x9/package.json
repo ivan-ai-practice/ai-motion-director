@@ -1,12 +1,14 @@
 {
-  "name": "ai-motion-youtube-16x9-starter",
-  "version": "1.0.0",
+  "name": "ai-motion-youtube-16x9",
+  "version": "3.0.0",
   "private": true,
-  "type": "module",
   "scripts": {
     "preview": "npx --yes hyperframes@0.9.102 preview",
-    "render": "npx --yes hyperframes@0.9.102 render",
-    "qa": "node qa_frames.mjs index.html"
+    "lint": "npx --yes hyperframes@0.9.102 lint --json",
+    "check": "npx --yes hyperframes@0.9.102 check --snapshots --at-transitions --json",
+    "snapshot": "npx --yes hyperframes@0.9.102 snapshot --review",
+    "render": "npx --yes hyperframes@0.9.102 render --output out/youtube.mp4",
+    "qa": "node qa_frames.mjs"
   },
   "dependencies": {
     "gsap": "^3.15.1"

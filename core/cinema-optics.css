@@ -1,0 +1,180 @@
+/* ==========================================================================
+   AI Motion Director · Cinema Optics & Material Layer (HyperFrames-Native)
+   Optical softbox bevels, smoked glass, 3-layer shadows, sheen, grain, media
+   ========================================================================== */
+
+/* Official HyperFrames video frame-injection rules (keeps cover crop intact on render) */
+.hf-video-frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.hf-video-frame > video,
+.hf-video-frame > img.__render_frame__,
+.hf-video-frame > img.__preview_render_frame__ {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 1px optical softbox catch-light bevel via mask-composite: exclude */
+.fx-bevel-light {
+  position: relative;
+}
+
+.fx-bevel-light::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: radial-gradient(
+    ellipse 82% 70px at 28% 0%,
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(255, 255, 255, 0.16) 48%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Smoked studio glass (real backdrop-filter + top/bottom specular rim) */
+.fx-glass-smoked {
+  background: rgba(16, 17, 22, 0.72);
+  backdrop-filter: blur(26px) saturate(145%);
+  -webkit-backdrop-filter: blur(26px) saturate(145%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.36),
+    0 24px 60px rgba(0, 0, 0, 0.42),
+    0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+/* 3-layer physical elevation shadow (contact + near + ambient) */
+.fx-shadow-deep {
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.24),
+    0 14px 30px rgba(0, 0, 0, 0.26),
+    0 34px 72px rgba(0, 0, 0, 0.34);
+}
+
+.fx-shadow-paper {
+  box-shadow:
+    0 2px 6px rgba(17, 17, 17, 0.08),
+    0 14px 28px rgba(17, 17, 17, 0.11),
+    0 32px 64px rgba(17, 17, 17, 0.14);
+}
+
+/* Dynamic diagonal specular sheen layer (animate .fx-sheen-sweep across a card) */
+.fx-sheen-host {
+  position: relative;
+  overflow: hidden;
+}
+
+.fx-sheen-sweep {
+  position: absolute;
+  inset: -40% -60%;
+  background: linear-gradient(
+    112deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.16) 49%,
+    rgba(255, 255, 255, 0.04) 54%,
+    transparent 64%
+  );
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0;
+}
+
+/* Homogenize raw UI screenshots into the film world */
+.fx-homogenize {
+  position: relative;
+  filter: contrast(1.06) saturate(0.92) brightness(0.96);
+}
+
+.fx-homogenize::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 44%, transparent 56%, rgba(0, 0, 0, 0.26) 100%);
+  pointer-events: none;
+}
+
+/* Radial rack-focus depth blur (animate --fx-x, --fx-y, --fx-r on this layer) */
+.fx-focal-blur {
+  position: absolute;
+  inset: 0;
+  --fx-x: 50%;
+  --fx-y: 50%;
+  --fx-r: 340px;
+  backdrop-filter: blur(8px) brightness(0.72);
+  -webkit-backdrop-filter: blur(8px) brightness(0.72);
+  -webkit-mask-image: radial-gradient(circle var(--fx-r) at var(--fx-x) var(--fx-y), transparent 55%, #000 100%);
+  mask-image: radial-gradient(circle var(--fx-r) at var(--fx-x) var(--fx-y), transparent 55%, #000 100%);
+  pointer-events: none;
+}
+
+/* Deterministic 35mm film grain tile + gentle vignette (shifted via MotionKit.initGrain, zero CSS infinite) */
+.fx-grain-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 95;
+  overflow: hidden;
+}
+
+.fx-grain-tile {
+  position: absolute;
+  inset: -64px;
+  opacity: 0.042;
+  mix-blend-mode: overlay;
+  background-size: 96px 96px;
+  background-repeat: repeat;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='96' height='96' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.fx-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 48%, transparent 56%, rgba(0, 0, 0, 0.24) 100%);
+  pointer-events: none;
+}
+
+/* Editorial odometer digit drum */
+.mk-odo {
+  display: inline-flex;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.mk-odo-slot {
+  display: inline-block;
+  overflow: hidden;
+  height: 1em;
+  vertical-align: bottom;
+}
+
+.mk-odo-strip {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.mk-odo-strip > span {
+  display: block;
+  height: 1em;
+  line-height: 1em;
+}

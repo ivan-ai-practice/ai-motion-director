@@ -5,7 +5,7 @@
 <h1 align="center">AI Motion Director</h1>
 
 <p align="center">
-  Полноценная открытая система AI-моушена для ИИ-агентов. Энергичный 2.5D-моушен поверх живого видео (вертикальный Shorts и горизонтальный YouTube) на HTML, GSAP и HyperFrames, 4 готовые дизайн-системы из коробки, генератор тем с Pinterest, разбор любых референс-видео (включая связку с rea-video), 12 принципов моушена и независимый субагент-критик.
+  Полноценная открытая <strong>HyperFrames-нативная</strong> система AI-моушена для YouTube 16 на 9 и Shorts 9 на 16. Субкомпозиции <code>compositions/*.html</code>, нативный <code>data-motion-blur</code>, движок <code>CustomEase</code> и <code>DrawSVG</code>, процедурная SVG-изометрия, локальные кириллические OFL-шрифты, студийные микро-SFX, 4 готовые дизайн-системы, разбор референс-видео и двухслойный QA (<code>hyperframes check</code> и субагент-критик).
 </p>
 
 <p align="center">
@@ -15,12 +15,14 @@
 
 ---
 
-## Живой пример прямо из 3-актного стартового шаблона
+## Живой пример прямо из HyperFrames-нативного 3-актного стартера
 
-Этот GIF (18 fps) отрендерен напрямую из файла `templates/shorts-9x16/index.html` с темой `signal-orange` на базе **12 принципов моушен-графики** (живая камера `#cam` с наездами, оранжевая шторка смены миров, нахлёст 2.5D-слоёв, счётчик и кульминация графиков). Шаблон работает сразу локально даже без `input.mp4`.
+Этот GIF (20 fps) собран напрямую из реального `hyperframes render` шаблона `templates/shorts-9x16/` с темой `signal-orange`, нативным `data-motion-blur="on"`, тремя субкомпозициями `compositions/*.html`, кривыми `CustomEase`, одометром, `DrawSVG`, `clip-path` графиками, 24 fps зерном и нативной дорожкой `<audio>` SFX. Официальный `hyperframes check` проходит с `0` ошибок сразу из коробки.
 
 <p align="center">
-  <img src="./assets/demo-shorts.gif" alt="Живой пример 2.5D-шаблона Shorts из templates/shorts-9x16/index.html" width="320" />
+  <img src="./assets/demo-shorts.gif" alt="Живой пример HyperFrames-нативного шаблона Shorts из templates/shorts-9x16" width="320" />
+  <br />
+  <sub><em>Сдвиг влево сделан специально под правую колонку кнопок YouTube Shorts и Reels (справа оставлено 192px, снизу 440px под интерфейс площадки).</em></sub>
 </p>
 
 ---
@@ -55,19 +57,27 @@
 
 ---
 
-## Автоматическая проверка 4 правил и независимый критик
+## Встроенный HyperFrames-нативный арсенал (`v3.0`)
+
+- **Официальная архитектура HyperFrames (`references/hyperframes-contract.md`).** Тонкий корневой `index.html`, модульные субкомпозиции `<template>` (`compositions/*.html`), явный `data-fps="30"`, переменные `data-composition-variables` для живого ребрендинга в HyperFrames Studio, нативный `data-motion-blur="on"` и нативные `<audio>` SFX-треки со сдвигом `+1 кадр` после визуального удара.
+- **Ядро крафта (`core/`).** `motion-kit.js` (кривые `CustomEase` `hfSnap`, `hfHit`, `hfWhip`, `hfSpring`, `hfCam`, seek-безопасные `odometer` и `countUp`, `drawAccent`, `impactRecoil`, `sheen`, детерминированное 24 fps зерно `initGrain`), `cinema-optics.css` (оптическая 1px-фаска софтбокса, дымчатое стекло, 3-слойные тени, `.fx-homogenize`, `.fx-focal-blur`) и `iso-primitives.js` (процедурная 30-градусная SVG-изометрия и дуги Безье).
+- **Готовые локальные ассеты (`assets/`).** Бесплатные кириллические и латинские OFL-шрифты `.woff2` (`Manrope`, `Unbounded`) без внешних CDN и 5 сухих студийных микро-SFX (`whoosh`, `pop`, `click`, `tick`, `paper`).
+
+---
+
+## Семислойная проверка HyperFrames Check и независимый критик
 
 <p align="center">
   <img src="./assets/ru/safe-zones.png" alt="Схема безопасных зон Shorts и автоматического QA-гейта" width="100%" />
 </p>
 
-Команда `npm run qa` запускает headless Chromium, проходит по ключевым точкам таймлайна и проверяет проект до рендера видео.
+Каждый проект сразу включает файл проверок `index.motion.json`, команду `npm run check` и обёртку `npm run qa`, которые гоняют официальный 7-слойный `hyperframes check --snapshots --at-transitions` до рендера видео.
 
-- `0` ошибок консоли, битых локальных файлов и внешних CDN-запросов
-- `0` вылетов текста за границы `.safe-stage` (учтены мёртвые зоны Shorts сверху `220px`, снизу `420px`, справа `160px`, слева `64px`)
-- `0` читаемых подписей мельче `36px`
-- `0` эффектов `filter: blur(...)` внутри `preserve-3d`
-- Выгрузка контрольных PNG-кадров в `qa_frames/` для оценки независимым субагентом `motion-critic`
+- `0` ошибок контракта `lint` и `runtime` (`fromTo`, `immediateRender`, субкомпозиции, локальные ассеты)
+- `0` наложений текста, коллизий вёрстки и вылетов за границы кадра
+- `0` сбоев `index.motion.json` (`appearsBy`, `staysInFrame`, `keepsMoving` без мёртвых пауз)
+- Проверка контраста WCAG AA (`>= 3` к `1` для крупного текста) и достаточной длительности показа финальной строки (`>= 2.0` сек)
+- Проверка нативного аудио-микса и выгрузка контрольных PNG-кадров переходов в `qa_frames/` для оценки независимым субагентом `motion-critic`
 
 ---
 

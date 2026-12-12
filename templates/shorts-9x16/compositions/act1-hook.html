@@ -1,0 +1,300 @@
+<template>
+  <style>
+    [data-composition-id="act1-hook"] {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--ink);
+    }
+
+    [data-composition-id="act1-hook"] .a1-bg {
+      position: absolute;
+      inset: -10%;
+      will-change: transform;
+    }
+
+    [data-composition-id="act1-hook"] .a1-ember {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 52% 46%, var(--accent-soft) 0%, transparent 60%);
+    }
+
+    [data-composition-id="act1-hook"] .a1-safe {
+      position: absolute;
+      top: 240px;
+      left: 96px;
+      right: 192px;
+      bottom: 440px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    [data-composition-id="act1-hook"] .a1-cam {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      will-change: transform;
+    }
+
+    [data-composition-id="act1-hook"] .a1-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    [data-composition-id="act1-hook"] .a1-kicker {
+      font-family: var(--font-mono);
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    [data-composition-id="act1-hook"] .a1-chip {
+      padding: 8px 22px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line-light);
+      color: var(--paper);
+      font-size: 36px;
+      font-weight: 600;
+    }
+
+    [data-composition-id="act1-hook"] .a1-title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    [data-composition-id="act1-hook"] .a1-h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 98px;
+      font-weight: 700;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      color: var(--paper);
+    }
+
+    [data-composition-id="act1-hook"] .a1-h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 94px;
+      font-weight: 700;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      color: var(--accent);
+    }
+
+    [data-composition-id="act1-hook"] .a1-underline {
+      width: 520px;
+      height: 22px;
+      margin-top: 2px;
+      overflow: visible;
+    }
+
+    [data-composition-id="act1-hook"] .a1-sub {
+      margin: 0;
+      font-size: 40px;
+      line-height: 1.24;
+      color: var(--paper);
+      opacity: 0.88;
+    }
+
+    [data-composition-id="act1-hook"] .a1-matrix-card {
+      padding: 28px 30px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    [data-composition-id="act1-hook"] .a1-matrix-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    [data-composition-id="act1-hook"] .a1-matrix-lbl {
+      font-family: var(--font-mono);
+      font-size: 36px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    [data-composition-id="act1-hook"] .a1-pill-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 26px;
+      border-radius: 999px;
+      background: var(--accent-deep);
+      color: #ffffff;
+      font-size: 36px;
+      font-weight: 700;
+      will-change: transform;
+    }
+
+    [data-composition-id="act1-hook"] .a1-leds {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 10px;
+    }
+
+    [data-composition-id="act1-hook"] .a1-led {
+      height: 24px;
+      border-radius: 6px;
+      background: rgba(244, 243, 239, 0.14);
+    }
+
+    [data-composition-id="act1-hook"] .a1-led.is-lit {
+      background: var(--accent);
+    }
+
+    /* Object-becomes-world expansion disc originating from the accent pill */
+    [data-composition-id="act1-hook"] .a1-world-flood {
+      position: absolute;
+      left: 50%;
+      top: 63%;
+      width: 140px;
+      height: 140px;
+      margin-left: -70px;
+      margin-top: -70px;
+      border-radius: 999px;
+      background: var(--accent);
+      pointer-events: none;
+      z-index: 40;
+      will-change: transform, opacity;
+    }
+  </style>
+
+  <div id="root" data-composition-id="act1-hook" data-width="1080" data-height="1920">
+    <div id="a1-bg" class="a1-bg bg-dark-matrix" data-layout-ignore>
+      <div class="a1-ember"></div>
+    </div>
+
+    <div class="a1-safe">
+      <div id="a1-stage" class="a1-cam">
+        <div id="a1-meta" class="a1-meta">
+          <span class="a1-kicker" data-var-text="kicker">01 / HYPERFRAMES</span>
+          <span class="a1-chip">30 FPS</span>
+        </div>
+
+        <div class="a1-title-block">
+          <h1 id="a1-line-top" class="a1-h1" data-var-text="headline-top">MOTION</h1>
+          <h2 id="a1-line-bot" class="a1-h2" data-var-text="headline-bot">THAT HITS</h2>
+          <svg class="a1-underline" viewBox="0 0 520 22" fill="none" data-layout-ignore>
+            <path
+              id="a1-stroke"
+              d="M4 15 C 140 4, 340 4, 514 14"
+              stroke="var(--accent)"
+              stroke-width="8"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+
+        <p id="a1-sub" class="a1-sub">
+          <span class="serif-italic">Deterministic</span> curves &amp; native blur
+        </p>
+
+        <div id="a1-card" class="a1-matrix-card card-dark fx-bevel-light fx-sheen-host">
+          <div id="a1-sheen" class="fx-sheen-sweep" data-layout-ignore></div>
+          <div class="a1-matrix-top">
+            <span class="a1-matrix-lbl">SIGNAL</span>
+            <span id="a1-pill" class="a1-pill-trigger">NEXT &rarr;</span>
+          </div>
+          <div id="a1-leds" class="a1-leds" data-layout-ignore></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="a1-flood" class="a1-world-flood" data-layout-ignore></div>
+
+    <div class="fx-grain-overlay" data-layout-ignore>
+      <div id="a1-grain" class="fx-grain-tile"></div>
+      <div class="fx-vignette"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="act1-hook"]');
+      const ledsHost = root.querySelector("#a1-leds");
+      const litIndices = new Set([0, 1, 2, 4, 5, 6, 8, 9, 10, 11, 13, 14, 15, 17, 18, 19, 20, 22, 23]);
+      for (let i = 0; i < 24; i++) {
+        const d = document.createElement("div");
+        d.className = "a1-led" + (litIndices.has(i) ? " is-lit" : "");
+        ledsHost.appendChild(d);
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const MK = window.MotionKit;
+      const E = MK.EASE;
+
+      // Deterministic 24fps film grain
+      MK.initGrain(tl, root.querySelector("#a1-grain"), 2.0, 24);
+
+      // Frame 0 is ALREADY strong & readable: subtle camera push-in on background + hero stage
+      tl.fromTo(root.querySelector("#a1-bg"), { scale: 1.0, y: 0 }, { scale: 1.09, y: -22, duration: 1.65, ease: E.cam }, 0);
+      tl.fromTo(root.querySelector("#a1-stage"), { scale: 0.985, y: 8 }, { scale: 1.02, y: -6, duration: 1.55, ease: E.cam }, 0);
+
+      // Line 1 is crisp at t=0; Line 2 sharpens via HyperFrames blur-in (lands dead still!)
+      tl.fromTo(root.querySelector("#a1-line-top"), { opacity: 0.92, y: 0 }, { opacity: 1, y: 0, duration: 0.14, ease: E.hit }, 0);
+      tl.fromTo(
+        root.querySelector("#a1-line-bot"),
+        { opacity: 0.15, filter: "blur(8px)", y: 12 },
+        { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.24, ease: E.hit },
+        0.08
+      );
+
+      // Hand-drawn SVG underline draws cleanly under THAT HITS
+      MK.drawAccent(tl, root.querySelector("#a1-stroke"), 0.22, { dur: 0.36, ease: E.snap });
+
+      // Subhead & matrix card enter with tight overlap (no cartoonish bounce)
+      tl.fromTo(root.querySelector("#a1-sub"), { opacity: 0, y: 16 }, { opacity: 0.88, y: 0, duration: 0.26, ease: E.silk }, 0.24);
+      tl.fromTo(
+        root.querySelector("#a1-card"),
+        { opacity: 0, y: 34, scale: 0.96 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.38, ease: E.snap },
+        0.34
+      );
+
+      // Diagonal specular light sweep across dark bevel card
+      MK.sheen(tl, root.querySelector("#a1-sheen"), 0.52, { dur: 0.58 });
+
+      // Wave sweep across lit LED cells (functional signal pulse, not idle float)
+      const litCells = root.querySelectorAll("#a1-leds .a1-led.is-lit");
+      tl.fromTo(
+        litCells,
+        { opacity: 0.28, scale: 0.84 },
+        { opacity: 1, scale: 1, duration: 0.22, stagger: { each: 0.024, from: "start" }, ease: E.prodIn },
+        0.48
+      );
+
+      // Transition With A Cause (1.68s -> 1.99s): snappy Object Becomes The World (1-2 frame full-orange peak!)
+      tl.fromTo(
+        root.querySelector("#a1-pill"),
+        { scale: 1 },
+        { scale: 0.92, duration: 0.07, ease: "power2.in", immediateRender: false },
+        1.64
+      );
+      tl.fromTo(
+        root.querySelector("#a1-stage"),
+        { opacity: 1, filter: "blur(0px)", scale: 1.02 },
+        { opacity: 0.2, filter: "blur(10px)", scale: 1.1, duration: 0.24, ease: E.exit, immediateRender: false },
+        1.72
+      );
+      tl.fromTo(
+        root.querySelector("#a1-flood"),
+        { scale: 0.01, opacity: 0 },
+        { scale: 26, opacity: 1, duration: 0.26, ease: "power3.in" },
+        1.73
+      );
+
+      window.__timelines["act1-hook"] = tl;
+    })();
+  </script>
+</template>

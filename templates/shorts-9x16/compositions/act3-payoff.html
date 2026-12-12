@@ -1,0 +1,303 @@
+<template>
+  <style>
+    [data-composition-id="act3-payoff"] {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--paper);
+    }
+
+    [data-composition-id="act3-payoff"] .a3-bg {
+      position: absolute;
+      inset: -10%;
+      will-change: transform;
+    }
+
+    [data-composition-id="act3-payoff"] .a3-safe {
+      position: absolute;
+      top: 240px;
+      left: 96px;
+      right: 192px;
+      bottom: 440px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    [data-composition-id="act3-payoff"] .a3-cam {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      will-change: transform;
+    }
+
+    /* Carried-over compact summary strip from Act 2 (true visual continuity) */
+    [data-composition-id="act3-payoff"] .a3-carry {
+      padding: 24px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    [data-composition-id="act3-payoff"] .a3-carry-left {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+    }
+
+    [data-composition-id="act3-payoff"] .a3-carry-num {
+      font-family: var(--font-display);
+      font-size: 56px;
+      font-weight: 700;
+      color: var(--paper);
+    }
+
+    [data-composition-id="act3-payoff"] .a3-carry-delta {
+      font-size: 38px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    [data-composition-id="act3-payoff"] .a3-carry-tag {
+      font-family: var(--font-mono);
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* Payoff comparison card */
+    [data-composition-id="act3-payoff"] .a3-bars-card {
+      padding: 36px 36px 38px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+      will-change: transform;
+    }
+
+    [data-composition-id="act3-payoff"] .a3-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    [data-composition-id="act3-payoff"] .a3-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 42px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    [data-composition-id="act3-payoff"] .a3-badge {
+      padding: 10px 24px;
+      border-radius: 999px;
+      background: var(--accent-deep);
+      color: #ffffff;
+      font-size: 36px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    [data-composition-id="act3-payoff"] .a3-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      align-items: end;
+      height: 360px;
+    }
+
+    [data-composition-id="act3-payoff"] .a3-col {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 12px;
+    }
+
+    [data-composition-id="act3-payoff"] .a3-val-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-display);
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    [data-composition-id="act3-payoff"] .a3-val-row.is-hero {
+      color: var(--accent-deep);
+    }
+
+    /* Bar fill uses clip-path reveal so rounded caps & inner icons NEVER squash! */
+    [data-composition-id="act3-payoff"] .a3-bar-shell {
+      width: 100%;
+      position: relative;
+      border-radius: 26px 26px 10px 10px;
+      overflow: hidden;
+      will-change: clip-path;
+    }
+
+    [data-composition-id="act3-payoff"] .a3-bar-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: 26px 26px 10px 10px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 20px;
+      background: linear-gradient(180deg, #c7c4bc 0%, rgba(199, 196, 188, 0.3) 100%);
+    }
+
+    [data-composition-id="act3-payoff"] .a3-bar-fill.is-hero {
+      background: linear-gradient(180deg, var(--accent) 0%, rgba(255, 77, 21, 0.18) 100%);
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.34);
+    }
+
+    [data-composition-id="act3-payoff"] .a3-lbl {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    [data-composition-id="act3-payoff"] .a3-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1.5px solid var(--line-dark);
+    }
+
+    [data-composition-id="act3-payoff"] .a3-foot-text {
+      font-size: 36px;
+      font-weight: 600;
+      color: var(--ink);
+      opacity: 0.78;
+    }
+  </style>
+
+  <div id="root" data-composition-id="act3-payoff" data-width="1080" data-height="1920">
+    <div id="a3-bg" class="a3-bg bg-paper-dots" data-layout-ignore></div>
+
+    <div class="a3-safe">
+      <div id="a3-cam" class="a3-cam">
+        <!-- Carried-over compact KPI bar -->
+        <div id="a3-carry" class="a3-carry card-dark fx-bevel-light">
+          <div class="a3-carry-left">
+            <span class="a3-carry-num">29%</span>
+            <span class="a3-carry-delta" data-var-text="stat-delta">+17 pts</span>
+          </div>
+          <span class="a3-carry-tag">03 / RESULT</span>
+        </div>
+
+        <!-- Clean comparison chart (zero squashed arrows!) -->
+        <div id="a3-bars-card" class="a3-bars-card card-paper fx-sheen-host">
+          <div id="a3-sheen" class="fx-sheen-sweep" data-layout-ignore></div>
+
+          <div class="a3-head">
+            <h3 class="a3-title">3-Act Lift</h3>
+            <span id="a3-badge" class="a3-badge" data-var-text="badge-label">2.5D KIT</span>
+          </div>
+
+          <div class="a3-grid">
+            <div class="a3-col">
+              <div id="a3-v1" class="a3-val-row">12%</div>
+              <div id="a3-b1" class="a3-bar-shell" style="height: 112px">
+                <div class="a3-bar-fill"></div>
+              </div>
+              <div class="a3-lbl">Raw</div>
+            </div>
+
+            <div class="a3-col">
+              <div id="a3-v2" class="a3-val-row">21%</div>
+              <div id="a3-b2" class="a3-bar-shell" style="height: 184px">
+                <div class="a3-bar-fill"></div>
+              </div>
+              <div class="a3-lbl">Cut</div>
+            </div>
+
+            <div class="a3-col">
+              <div id="a3-v3" class="a3-val-row is-hero">
+                <span>29%</span>
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" data-layout-ignore>
+                  <path d="M12 19V5M12 5L6 11M12 5L18 11" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div id="a3-b3" class="a3-bar-shell" style="height: 266px">
+                <div class="a3-bar-fill is-hero">
+                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" data-layout-ignore>
+                    <path id="a3-arrow-svg" d="M12 19V5M12 5L6 11M12 5L18 11" stroke="var(--paper)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+              </div>
+              <div class="a3-lbl">Motion</div>
+            </div>
+          </div>
+
+          <div class="a3-footer">
+            <span class="a3-foot-text"><span class="serif-italic">Zero</span> dead air</span>
+            <span class="a3-foot-text">HyperFrames</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fx-grain-overlay" data-layout-ignore>
+      <div id="a3-grain" class="fx-grain-tile"></div>
+      <div class="fx-vignette"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="act3-payoff"]');
+      const tl = gsap.timeline({ paused: true });
+      const MK = window.MotionKit;
+      const E = MK.EASE;
+
+      MK.initGrain(tl, root.querySelector("#a3-grain"), 2.9, 24);
+
+      // Subtle continuous background drift matching Act 2
+      tl.fromTo(root.querySelector("#a3-bg"), { scale: 1.0, y: -12 }, { scale: 1.08, y: -36, duration: 2.8, ease: E.cam }, 0);
+
+      // Carry-over KPI bar locks cleanly at top while bars card whips up from below right at t=0 (zero blank paper gap!)
+      tl.fromTo(root.querySelector("#a3-carry"), { y: -28, opacity: 0.45 }, { y: 0, opacity: 1, duration: 0.26, ease: E.snap }, 0);
+      tl.fromTo(
+        root.querySelector("#a3-bars-card"),
+        { y: 120, scale: 0.96, opacity: 0.35 },
+        { y: 0, scale: 1, opacity: 1, duration: 0.36, ease: E.snap },
+        0
+      );
+
+      // Clean clip-path bar reveals (zero distortion of rounded corners or SVG arrow!)
+      tl.fromTo(root.querySelector("#a3-b1"), { clipPath: "inset(100% 0% 0% 0% round 26px)" }, { clipPath: "inset(0% 0% 0% 0% round 26px)", duration: 0.32, ease: E.prodIn }, 0.24);
+      tl.fromTo(root.querySelector("#a3-v1"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.20, ease: E.prodIn }, 0.34);
+
+      tl.fromTo(root.querySelector("#a3-b2"), { clipPath: "inset(100% 0% 0% 0% round 26px)" }, { clipPath: "inset(0% 0% 0% 0% round 26px)", duration: 0.34, ease: E.prodIn }, 0.36);
+      tl.fromTo(root.querySelector("#a3-v2"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.20, ease: E.prodIn }, 0.48);
+
+      // Hero bar lands with Expressive speed + physical container recoil + crisp DrawSVG arrow
+      tl.fromTo(root.querySelector("#a3-b3"), { clipPath: "inset(100% 0% 0% 0% round 26px)" }, { clipPath: "inset(0% 0% 0% 0% round 26px)", duration: 0.40, ease: E.hit }, 0.48);
+      tl.fromTo(root.querySelector("#a3-v3"), { opacity: 0, y: 18, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: E.spring }, 0.62);
+      MK.drawAccent(tl, root.querySelector("#a3-arrow-svg"), 0.60, { dur: 0.28, ease: E.snap });
+      MK.impactRecoil(tl, root.querySelector("#a3-bars-card"), 0.66, { y: 7, scale: 0.992 });
+
+      // Payoff badge locks + specular light sweep across final card (holds >= 2.1s for readability!)
+      tl.fromTo(
+        root.querySelector("#a3-badge"),
+        { scale: 0.86, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 0.24, ease: E.spring },
+        0.72
+      );
+      MK.sheen(tl, root.querySelector("#a3-sheen"), 0.86, { dur: 0.72 });
+
+      // Gentle final framing settle (keeps frame alive without floating titles!)
+      tl.fromTo(root.querySelector("#a3-cam"), { scale: 1.0 }, { scale: 1.024, duration: 1.65, ease: E.cam, immediateRender: false }, 1.15);
+
+      window.__timelines["act3-payoff"] = tl;
+    })();
+  </script>
+</template>

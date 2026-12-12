@@ -1,0 +1,10 @@
+{
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#yt1-h1", "bySec": 0.15 },
+    { "kind": "appearsBy", "selector": "#yt1-h2", "bySec": 0.45 },
+    { "kind": "staysInFrame", "selector": "#yt1-stage" },
+    { "kind": "staysInFrame", "selector": "#yt2-grid" },
+    { "kind": "staysInFrame", "selector": "#yt3-card" },
+    { "kind": "keepsMoving", "withinSelector": "#root", "maxStaticSec": 1.6 }
+  ]
+}

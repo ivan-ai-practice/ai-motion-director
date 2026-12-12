@@ -1,0 +1,206 @@
+<template>
+  <style>
+    [data-composition-id="yt-act2"] {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--paper);
+    }
+
+    [data-composition-id="yt-act2"] .yt2-bg {
+      position: absolute;
+      inset: -10%;
+      will-change: transform;
+    }
+
+    [data-composition-id="yt-act2"] .yt2-iris {
+      position: absolute;
+      inset: 0;
+      background: var(--accent);
+      z-index: 45;
+      pointer-events: none;
+    }
+
+    [data-composition-id="yt-act2"] .yt2-safe {
+      position: absolute;
+      inset: 88px 116px;
+      display: flex;
+      align-items: center;
+    }
+
+    [data-composition-id="yt-act2"] .yt2-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 48px;
+      align-items: center;
+      will-change: transform;
+    }
+
+    [data-composition-id="yt-act2"] .yt2-iso-card {
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    [data-composition-id="yt-act2"] .yt2-iso-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    [data-composition-id="yt-act2"] .yt2-label {
+      font-family: var(--font-mono);
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--ink);
+      opacity: 0.72;
+    }
+
+    [data-composition-id="yt-act2"] .yt2-iso-svg {
+      width: 100%;
+      height: 460px;
+      display: block;
+      overflow: visible;
+    }
+
+    [data-composition-id="yt-act2"] .yt2-kpi-card {
+      padding: 48px 46px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    [data-composition-id="yt-act2"] .yt2-kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    [data-composition-id="yt-act2"] .yt2-stat-row {
+      display: flex;
+      align-items: baseline;
+      gap: 24px;
+    }
+
+    [data-composition-id="yt-act2"] .yt2-stat {
+      font-family: var(--font-display);
+      font-size: 146px;
+      font-weight: 700;
+      letter-spacing: -0.05em;
+      line-height: 0.92;
+      color: var(--paper);
+    }
+
+    [data-composition-id="yt-act2"] .yt2-delta {
+      font-size: 48px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    [data-composition-id="yt-act2"] .yt2-desc {
+      margin: 0;
+      font-size: 40px;
+      line-height: 1.24;
+      color: var(--paper);
+      opacity: 0.9;
+    }
+  </style>
+
+  <div id="root" data-composition-id="yt-act2" data-width="1920" data-height="1080">
+    <div id="yt2-bg" class="yt2-bg bg-paper-dots" data-layout-ignore></div>
+    <div id="yt2-iris" class="yt2-iris" data-layout-ignore></div>
+
+    <div class="yt2-safe">
+      <div id="yt2-grid" class="yt2-grid">
+        <!-- Left: Procedural 30° isometric 3-layer architecture + live impulse arc -->
+        <div id="yt2-iso-card" class="yt2-iso-card card-paper">
+          <div class="yt2-iso-head">
+            <span class="yt2-label">02 / 30&deg; ISOMETRY</span>
+            <span class="yt2-label">SVG</span>
+          </div>
+          <svg id="yt2-iso-svg" class="yt2-iso-svg" viewBox="0 0 700 460" data-layout-ignore></svg>
+        </div>
+
+        <!-- Right: Bevelled dark KPI card with seek-safe Odometer + DrawSVG curve -->
+        <div id="yt2-kpi-card" class="yt2-kpi-card card-dark fx-bevel-light fx-sheen-host">
+          <div id="yt2-sheen" class="fx-sheen-sweep" data-layout-ignore></div>
+          <div class="yt2-kpi-top">
+            <span class="pill-tag" style="color: var(--accent)">Retention lift &#8599;</span>
+            <span class="yt2-label" style="color: var(--muted)">30 FPS</span>
+          </div>
+          <div class="yt2-stat-row">
+            <div id="yt2-stat" class="yt2-stat">12%</div>
+            <div id="yt2-delta" class="yt2-delta" data-var-text="stat-delta">+17 pts</div>
+          </div>
+          <p class="yt2-desc"><span class="serif-italic">Odometer</span> drum + vector depth</p>
+          <svg width="100%" height="128" viewBox="0 0 720 128" fill="none" data-layout-ignore>
+            <line x1="0" y1="112" x2="720" y2="112" stroke="rgba(244,243,239,0.14)" stroke-width="2" />
+            <path id="yt2-curve" d="M 10 104 C 160 98, 280 78, 420 52 C 520 34, 610 24, 706 14" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" />
+            <circle id="yt2-dot" cx="706" cy="14" r="11" fill="var(--paper)" stroke="var(--accent)" stroke-width="5" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="fx-grain-overlay" data-layout-ignore>
+      <div id="yt2-grain" class="fx-grain-tile"></div>
+      <div class="fx-vignette"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="yt-act2"]');
+      const svg = root.querySelector("#yt2-iso-svg");
+      const cs = getComputedStyle(document.documentElement);
+      const accent = cs.getPropertyValue("--accent").trim() || "#ff4d15";
+      const paper = cs.getPropertyValue("--paper").trim() || "#f4f3ef";
+      const ink = cs.getPropertyValue("--ink").trim() || "#141414";
+
+      // Build 3 procedural 30° isometric nodes + Bezier connector arc
+      const stage = window.IsoPrimitives.isoStage(svg, { ox: 340, oy: 250, unit: 54, stroke: ink, strokeWidth: 3.5 });
+      const b1 = stage.box(-2.4, 0.2, 0, 1.5, 1.5, 0.7, { top: paper, left: "#dcd9d0", right: "#c7c3b8" });
+      const b2 = stage.box(-0.5, -0.4, 0, 1.6, 1.6, 1.15, { top: "#2b2b30", left: "#1c1c20", right: "#121215" });
+      const b3 = stage.box(1.5, -1.0, 0, 1.5, 1.5, 1.55, { top: accent, left: "#d93b0b", right: "#a92d07" });
+
+      const pStart = stage.pt(-1.6, 0.9, 0.9);
+      const pEnd = stage.pt(2.2, -0.2, 1.75);
+      const arc = window.IsoPrimitives.connectorArc(svg, pStart[0], pStart[1], pEnd[0], pEnd[1], 110, { stroke: accent, strokeWidth: 5 });
+
+      const tl = gsap.timeline({ paused: true });
+      const MK = window.MotionKit;
+      const E = MK.EASE;
+
+      MK.initGrain(tl, root.querySelector("#yt2-grain"), 2.1, 24);
+      tl.fromTo(root.querySelector("#yt2-iris"), { clipPath: "inset(0% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 100%)", duration: 0.26, ease: "power3.out" }, 0.01);
+      tl.fromTo(root.querySelector("#yt2-bg"), { scale: 1.06, x: 24 }, { scale: 1.0, x: -16, duration: 1.85, ease: E.cam }, 0);
+
+      tl.fromTo(root.querySelector("#yt2-iso-card"), { y: 48, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: E.snap }, 0.08);
+      tl.fromTo(root.querySelector("#yt2-kpi-card"), { y: 56, opacity: 0 }, { y: 0, opacity: 1, duration: 0.44, ease: E.snap }, 0.14);
+
+      // Isometric stack builds in order
+      tl.fromTo([b1, b2, b3], { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.38, stagger: 0.11, ease: E.snap }, 0.24);
+      MK.drawAccent(tl, arc.path, 0.54, { dur: 0.52, ease: E.snap });
+
+      // Odometer + sparkline + recoil + sheen
+      MK.odometer(tl, root.querySelector("#yt2-stat"), 12, 29, 0.24, { dur: 0.85, suffix: "%", ease: E.hit });
+      tl.fromTo(root.querySelector("#yt2-delta"), { opacity: 0, y: 14, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: E.spring }, 0.66);
+      MK.drawAccent(tl, root.querySelector("#yt2-curve"), 0.38, { dur: 0.72, ease: E.snap });
+      tl.fromTo(root.querySelector("#yt2-dot"), { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.24, ease: E.spring }, 0.98);
+      MK.impactRecoil(tl, root.querySelector("#yt2-kpi-card"), 0.92, { y: 6, scale: 0.992 });
+      MK.sheen(tl, root.querySelector("#yt2-sheen"), 0.52, { dur: 0.64 });
+
+      // Accelerated whip-left exit right into Act 3 (zero blank paper gap!)
+      tl.fromTo(
+        root.querySelector("#yt2-grid"),
+        { x: 0, opacity: 1, scale: 1 },
+        { x: -180, opacity: 0.25, scale: 0.94, duration: 0.21, ease: E.exit, immediateRender: false },
+        1.88
+      );
+
+      window.__timelines["yt-act2"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,10 @@
+{
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#a1-line-top", "bySec": 0.15 },
+    { "kind": "appearsBy", "selector": "#a1-line-bot", "bySec": 0.45 },
+    { "kind": "staysInFrame", "selector": "#a1-stage" },
+    { "kind": "staysInFrame", "selector": "#a2-stack" },
+    { "kind": "staysInFrame", "selector": "#a3-bars-card" },
+    { "kind": "keepsMoving", "withinSelector": "#root", "maxStaticSec": 1.6 }
+  ]
+}

@@ -1,0 +1,312 @@
+<template>
+  <style>
+    [data-composition-id="act2-proof"] {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--paper);
+    }
+
+    [data-composition-id="act2-proof"] .a2-bg {
+      position: absolute;
+      inset: -10%;
+      will-change: transform;
+    }
+
+    /* Seamless match-cut accent flood receding from Act 1's peak */
+    [data-composition-id="act2-proof"] .a2-iris-out {
+      position: absolute;
+      inset: 0;
+      background: var(--accent);
+      z-index: 45;
+      pointer-events: none;
+      will-change: clip-path, opacity;
+    }
+
+    [data-composition-id="act2-proof"] .a2-safe {
+      position: absolute;
+      top: 240px;
+      left: 96px;
+      right: 192px;
+      bottom: 440px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    [data-composition-id="act2-proof"] .a2-cam {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+      will-change: transform;
+    }
+
+    [data-composition-id="act2-proof"] .a2-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    [data-composition-id="act2-proof"] .a2-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--ink);
+      opacity: 0.65;
+    }
+
+    [data-composition-id="act2-proof"] .a2-stack {
+      position: relative;
+      padding-top: 8px;
+      will-change: transform;
+    }
+
+    [data-composition-id="act2-proof"] .a2-fan-back {
+      position: absolute;
+      inset: 66px 14px -14px 14px;
+      border-radius: 30px;
+      background: var(--accent);
+      z-index: 0;
+      will-change: transform;
+    }
+
+    [data-composition-id="act2-proof"] .a2-fan-mid {
+      position: absolute;
+      inset: 60px 8px -6px 8px;
+      border-radius: 30px;
+      background: var(--paper-warm);
+      border: 1.5px solid var(--line-dark);
+      z-index: 1;
+      will-change: transform;
+    }
+
+    [data-composition-id="act2-proof"] .a2-tabs {
+      position: relative;
+      z-index: 3;
+    }
+
+    [data-composition-id="act2-proof"] .a2-card {
+      position: relative;
+      z-index: 3;
+      padding: 40px 38px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    [data-composition-id="act2-proof"] .a2-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    [data-composition-id="act2-proof"] .a2-pill {
+      color: var(--accent);
+    }
+
+    [data-composition-id="act2-proof"] .a2-index {
+      font-family: var(--font-mono);
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    [data-composition-id="act2-proof"] .a2-kpi-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    [data-composition-id="act2-proof"] .a2-stat {
+      font-family: var(--font-display);
+      font-size: 118px;
+      font-weight: 700;
+      letter-spacing: -0.05em;
+      line-height: 0.94;
+      color: var(--paper);
+    }
+
+    [data-composition-id="act2-proof"] .a2-delta {
+      font-family: var(--font-sans);
+      font-size: 46px;
+      font-weight: 800;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    [data-composition-id="act2-proof"] .a2-desc {
+      margin: 0;
+      font-size: 38px;
+      line-height: 1.24;
+      color: var(--paper);
+      opacity: 0.9;
+    }
+
+    [data-composition-id="act2-proof"] .a2-chart-box {
+      padding-top: 18px;
+      border-top: 1.5px solid var(--line-light);
+    }
+
+    [data-composition-id="act2-proof"] .a2-spark-svg {
+      width: 100%;
+      height: 140px;
+      overflow: visible;
+      display: block;
+    }
+  </style>
+
+  <div id="root" data-composition-id="act2-proof" data-width="1080" data-height="1920">
+    <div id="a2-bg" class="a2-bg bg-paper-dots" data-layout-ignore></div>
+
+    <!-- Exact seamless continuation of Act 1's accent flood -->
+    <div id="a2-iris" class="a2-iris-out" data-layout-ignore></div>
+
+    <div class="a2-safe">
+      <div id="a2-cam" class="a2-cam">
+        <div id="a2-top" class="a2-top-row">
+          <span class="a2-eyebrow">02 / LIVE RETENTION</span>
+          <span class="a2-eyebrow">ACT 2 OF 3</span>
+        </div>
+
+        <div id="a2-stack" class="a2-stack" data-motion-blur="off">
+          <div id="a2-fan-back" class="a2-fan-back" data-layout-ignore></div>
+          <div id="a2-fan-mid" class="a2-fan-mid" data-layout-ignore></div>
+
+          <div class="folder-tabs a2-tabs">
+            <div id="a2-tab1" class="folder-tab is-active">01</div>
+            <div id="a2-tab2" class="folder-tab">02</div>
+            <div id="a2-tab3" class="folder-tab">03</div>
+          </div>
+
+          <div id="a2-card" class="a2-card card-dark fx-bevel-light fx-sheen-host">
+            <div id="a2-sheen" class="fx-sheen-sweep" data-layout-ignore></div>
+
+            <div class="a2-card-head">
+              <span class="pill-tag a2-pill">Retention lift &#8599;</span>
+              <span class="a2-index">ODOMETER</span>
+            </div>
+
+            <div class="a2-kpi-row">
+              <div id="a2-stat" class="a2-stat">12%</div>
+              <div id="a2-delta" class="a2-delta" data-var-text="stat-delta">+17 pts</div>
+            </div>
+
+            <p class="a2-desc">
+              <span class="serif-italic">Dynamic</span> framing holds scroll
+            </p>
+
+            <div class="a2-chart-box">
+              <svg class="a2-spark-svg" viewBox="0 0 740 140" fill="none" data-layout-ignore>
+                <defs>
+                  <linearGradient id="a2AreaGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.32" />
+                    <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <line x1="0" y1="126" x2="740" y2="126" stroke="rgba(244,243,239,0.14)" stroke-width="2" />
+                <line x1="0" y1="70" x2="740" y2="70" stroke="rgba(244,243,239,0.1)" stroke-dasharray="8 8" stroke-width="2" />
+                <path
+                  id="a2-area"
+                  d="M 10 118 C 140 112, 230 98, 340 76 C 460 52, 570 42, 724 18 L 724 126 L 10 126 Z"
+                  fill="url(#a2AreaGrad)"
+                />
+                <path
+                  id="a2-curve"
+                  d="M 10 118 C 140 112, 230 98, 340 76 C 460 52, 570 42, 724 18"
+                  stroke="var(--accent)"
+                  stroke-width="7"
+                  stroke-linecap="round"
+                />
+                <circle id="a2-dot" cx="724" cy="18" r="12" fill="var(--paper)" stroke="var(--accent)" stroke-width="5" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fx-grain-overlay" data-layout-ignore>
+      <div id="a2-grain" class="fx-grain-tile"></div>
+      <div class="fx-vignette"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="act2-proof"]');
+      const tl = gsap.timeline({ paused: true });
+      const MK = window.MotionKit;
+      const E = MK.EASE;
+
+      MK.initGrain(tl, root.querySelector("#a2-grain"), 2.1, 24);
+
+      // Seamless match-cut iris wipe unveiling warm paper world (mirrored power3.out — zero orange plateau!)
+      tl.fromTo(
+        root.querySelector("#a2-iris"),
+        { clipPath: "inset(0% 0% 0% 0%)" },
+        { clipPath: "inset(0% 0% 100% 0%)", duration: 0.26, ease: "power3.out" },
+        0.01
+      );
+
+      // Background subtle parallax drift
+      tl.fromTo(root.querySelector("#a2-bg"), { scale: 1.06, y: 24 }, { scale: 1.0, y: -12, duration: 1.8, ease: E.cam }, 0);
+
+      // Folder stack settles cleanly from slight scale-over (match-cut rebound)
+      tl.fromTo(
+        root.querySelector("#a2-stack"),
+        { scale: 1.07, y: 68, opacity: 0.05 },
+        { scale: 1, y: 0, opacity: 1, duration: 0.44, ease: E.snap },
+        0.08
+      );
+      tl.fromTo(root.querySelector("#a2-fan-back"), { rotation: 0, y: 0 }, { rotation: 3.4, y: 12, duration: 0.48, ease: E.silk }, 0.16);
+      tl.fromTo(root.querySelector("#a2-fan-mid"), { rotation: 0, y: 0 }, { rotation: -2.2, y: 6, duration: 0.48, ease: E.silk }, 0.18);
+
+      // Editorial Odometer 12% -> 29% (100% seek-safe vertical drum)
+      MK.odometer(tl, root.querySelector("#a2-stat"), 12, 29, 0.24, { dur: 0.82, suffix: "%", ease: E.hit });
+
+      // Delta badge locks + subtle physical container recoil
+      tl.fromTo(
+        root.querySelector("#a2-delta"),
+        { opacity: 0, y: 14, scale: 0.9 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: E.spring },
+        0.62
+      );
+      MK.impactRecoil(tl, root.querySelector("#a2-stack"), 0.88, { y: 6, scale: 0.992 });
+
+      // Live SVG trendline draw + glow area fade + endpoint dot pop
+      MK.drawAccent(tl, root.querySelector("#a2-curve"), 0.36, { dur: 0.72, ease: E.snap });
+      tl.fromTo(root.querySelector("#a2-area"), { opacity: 0 }, { opacity: 1, duration: 0.42, ease: E.prodIn }, 0.62);
+      tl.fromTo(
+        root.querySelector("#a2-dot"),
+        { scale: 0, transformOrigin: "50% 50%" },
+        { scale: 1, duration: 0.24, ease: E.spring },
+        0.96
+      );
+
+      // Specular light sheen sweep across card
+      MK.sheen(tl, root.querySelector("#a2-sheen"), 0.45, { dur: 0.64 });
+
+      // Mechanical folder tab switch 01 -> 02
+      const cs = getComputedStyle(document.documentElement);
+      const paperWarm = cs.getPropertyValue("--paper-warm").trim() || "#eae5d9";
+      const ink = cs.getPropertyValue("--ink").trim() || "#141414";
+      const inkCard = cs.getPropertyValue("--ink-card").trim() || "#1b1b1e";
+      const accent = cs.getPropertyValue("--accent").trim() || "#ff4d15";
+
+      tl.fromTo(root.querySelector("#a2-tab1"), { backgroundColor: inkCard, color: accent }, { backgroundColor: paperWarm, color: ink, duration: 0.14, ease: E.prodOut }, 0.32);
+      tl.fromTo(root.querySelector("#a2-tab2"), { backgroundColor: paperWarm, color: ink }, { backgroundColor: inkCard, color: accent, duration: 0.16, ease: E.prodIn }, 0.32);
+
+      // Carry-Across whip-up exit right into Act 3 (zero blank paper gap!)
+      tl.fromTo(
+        root.querySelector("#a2-cam"),
+        { y: 0, scale: 1, opacity: 1 },
+        { y: -150, scale: 0.93, opacity: 0.25, duration: 0.21, ease: E.exit, immediateRender: false },
+        1.88
+      );
+
+      window.__timelines["act2-proof"] = tl;
+    })();
+  </script>
+</template>
