@@ -1,12 +1,13 @@
 ---
 name: ai-motion-director
 description: >-
-  Complete open-source HyperFrames-native AI Motion System for pro YouTube 16:9 and Shorts 9:16 motion graphics:
-  sub-compositions, native motion blur, CustomEase + DrawSVG core kit, 4 built-in design systems, studio micro-SFX,
-  local Cyrillic+Latin OFL fonts, reference video deconstructor, Pinterest theme generator, and 2-Layer QA (hyperframes check + Critic Agent).
+  Complete open-source AI Video Studio & HyperFrames-native Motion System (v4.0):
+  USB camera calibration & 3D LUT generator, multi-camera HTML teleprompter, 2-pass -14 LUFS broadcast audio mastering
+  and 3-point cross-correlation sync, DaVinci Resolve lip-sync verification & Apple Vision rotoscoping, plus
+  HyperFrames-native 2.5D motion graphics with 4 design systems and 2-Layer QA.
 ---
 
-# AI Motion Director (v3 · HyperFrames-Native Motion System)
+# AI Motion Director (v4.0 · Full Studio Production & HyperFrames Motion System)
 
 > **Philosophy (HyperFrames-First + Art-Director Craft):** Lean 100% into **HyperFrames' native architecture** (sub-compositions, `data-motion-blur="on"`, `data-composition-variables`, native `<audio>` SFX tracks, `index.motion.json`, `hyperframes check`) combined with battle-tested AE-grade craft (`CustomEase`, `DrawSVG`, `MotionKit`, optical bevels, 35mm deterministic grain, 30° SVG isometry, and Transitions With A Cause).
 >
@@ -73,3 +74,22 @@ A scene is NOT ready for `npm run render` until BOTH gates pass:
 2. **Layer 2 (Independent Critic Agent):**
    - Spawn a fresh critic subagent using [references/critic-agent.md](references/critic-agent.md) on a fast model, passing the review snapshot sheet, `theme/DESIGN_SYSTEM.md`, and the 1-line goal. If `verdict === "fail"`, apply `exact_fix` and re-check.
 3. **Export MP4 with Native Motion Blur & SFX Mix:** Run `npm run render`.
+
+---
+
+## Mode 5 · End-to-End Studio Production Pipeline (`modules/`)
+
+Use when producing a full YouTube episode or multi-camera shoot from capture to graded master before laying down HyperFrames motion graphics:
+
+1. **Camera Setup & Calibration ([modules/camera-bridge/README.md](modules/camera-bridge/README.md)):**
+   - Start `./modules/camera-bridge/start.sh` (`http://127.0.0.1:8765`), inspect `/api/snapshot`, lock face exposure at `55–70 IRE` and skin tone at `20–30° Hue` (`WB_GM` tint), or generate 33×33×33 `.cube` LUTs with `python3 modules/camera-bridge/generate_luts.py`.
+2. **Multi-Camera Teleprompter ([modules/teleprompter/README.md](modules/teleprompter/README.md)):**
+   - Generate a standalone browser teleprompter with `python3 modules/teleprompter/build_teleprompter.py script.md --size 44 --speed 55 --open` (add `--mirror` for beam-splitter glass).
+3. **Broadcast Audio Mastering & Media Indexing ([modules/audio-editing/README.md](modules/audio-editing/README.md)):**
+   - Measure camera-to-mic offset mathematically via `python3 modules/audio-editing/sync_offset.py --camera cam.mp4 --mic mic.wav`.
+   - Build compact `_index/` contact sheets via `python3 modules/audio-editing/media_index.py <footage_dir>` before inspecting raw footage.
+   - Master voice to YouTube broadcast loudness (`-14 LUFS` / `-1.0 dBTP`) via `python3 modules/audio-editing/master_voice.py raw.wav --out master.wav`.
+4. **DaVinci Resolve Assembly, Grading & Rotoscoping ([modules/davinci-resolve/README.md](modules/davinci-resolve/README.md)):**
+   - Verify active-timeline physical lip-sync (`|drift| <= 0.5 frame`, `Online Status == Online`) via `python3 modules/davinci-resolve/resolve_verify_sync.py` BEFORE final render.
+   - For text-behind-speaker 2.5D motion layers on Apple Silicon, compile `modules/davinci-resolve/roto/roto_person.swift` or `roto_batch.swift` (`swiftc -O`).
+   - Output the 5-file Production Master Package (`Graded_Master.mp4`, `cuts.json`, `master_transcript.json`, `master_transcript.md`, `PROJECT_README.md`) and hand off cleanly to **Mode 3 & Mode 4** (HyperFrames Motion).

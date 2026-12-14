@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-v3.0.0-FF4D15?style=flat-square&labelColor=141414" alt="Версия v3.0.0" />
+  <img src="https://img.shields.io/badge/Version-v4.0.0-FF4D15?style=flat-square&labelColor=141414" alt="Версия v4.0.0" />
   <a href="https://github.com/ivan-ai-practice/ai-motion-director/actions/workflows/ci.yml"><img src="https://github.com/ivan-ai-practice/ai-motion-director/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <img src="https://img.shields.io/badge/License-MIT-FF4D15?style=flat-square&labelColor=141414" alt="Лицензия MIT" />
 </p>
@@ -73,7 +73,21 @@
 
 ---
 
-## Встроенный HyperFrames-нативный арсенал (`v3.0`)
+## Полный студийный стек продакшна (`v4.0` · `modules/`)
+
+В версии `v4.0` проект вырос из чистой моушен-графики в полноценный открытый конвейер видеопроизводства, по которому снимаются, сводятся, красятся и анимируются реальные YouTube-выпуски.
+
+| Модуль | Что умеет | Вход |
+| --- | --- | --- |
+| **USB Camera Bridge и LUT** | Веб-монитор и USB-управление камерой (Sony ZV-E10 / `pysonycam`), операторская калибровка по приборам (`55–70 IRE`, `Skin Hue 20–30°`, `WB G/M`) и параметрический генератор 33×33×33 `.cube` LUT | [`modules/camera-bridge/`](./modules/camera-bridge/README.md) |
+| **Многокамерный суфлёр** | Генератор автономного HTML-суфлёра из любого `.md`/`.txt` сценария с метками `[CAM A]`/`[CAM B]`, зеркальным режимом под стекло (`M`) и живым редактированием на площадке (`E`) | [`modules/teleprompter/`](./modules/teleprompter/README.md) |
+| **Вещательный звук и индекс медиа** | Честный 2-pass мастеринг голоса в `-14 LUFS` / `-1.0 dBTP` (`highpass 85 Hz` и мягкий breath expander), 3-точечный FFT-синхрон камеры с микрофоном, компактные контакт-листы `_index/` и SFX-миксер | [`modules/audio-editing/`](./modules/audio-editing/README.md) |
+| **DaVinci Resolve и нейро-ротоскоп** | Физическая проверка липсинка прямо на активном таймлайне Resolve (`resolve_verify_sync.py`, допуск `< 0.5` кадра), справочник API/цветокора и нативный Apple Vision ротоскоп на Swift | [`modules/davinci-resolve/`](./modules/davinci-resolve/README.md) |
+| **Движок моушена HyperFrames** | Субкомпозиции `compositions/*.html`, нативный `data-motion-blur`, ядро `CustomEase` и `DrawSVG`, 30-градусная SVG-изометрия, 4 темы и двухслойный QA | [`SKILL.md`](./SKILL.md) |
+
+---
+
+## Встроенный HyperFrames-нативный арсенал (`core/` и `assets/`)
 
 - **Официальная архитектура HyperFrames (`references/hyperframes-contract.md`).** Тонкий корневой `index.html`, модульные субкомпозиции `<template>` (`compositions/*.html`), явный `data-fps="30"`, переменные `data-composition-variables` для живого ребрендинга в HyperFrames Studio, нативный `data-motion-blur="on"` и нативные `<audio>` SFX-треки со сдвигом `+1 кадр` после визуального удара.
 - **Ядро крафта (`core/`).** `motion-kit.js` (кривые `CustomEase` `hfSnap`, `hfHit`, `hfWhip`, `hfSpring`, `hfCam`, seek-безопасные `odometer` и `countUp`, `drawAccent`, `impactRecoil`, `sheen`, детерминированное 24 fps зерно `initGrain`), `cinema-optics.css` (оптическая 1px-фаска софтбокса, дымчатое стекло, 3-слойные тени, `.fx-homogenize`, `.fx-focal-blur`) и `iso-primitives.js` (процедурная 30-градусная SVG-изометрия и дуги Безье).
@@ -118,8 +132,12 @@
 git clone https://github.com/ivan-ai-practice/ai-motion-director.git
 cd ai-motion-director
 
-# Установка сразу для Antigravity, Claude Code, Codex CLI и Cursor
-./install.sh --target all
+# Установка полного студийного стека для Codex CLI, Antigravity, Claude Code и Cursor
+./install.sh --target all --modules all
+
+# Или установка только HyperFrames-моушена, либо выборочных модулей
+./install.sh --target codex --modules motion
+./install.sh --target all --modules teleprompter,camera,audio,resolve
 
 # Или установка в конкретный проект (для Cursor дополнительно создаётся .cursor/rules/ai-motion-director.mdc)
 ./install.sh --target cursor --project /path/to/repo
@@ -159,6 +177,25 @@ npm run preview  # Живое превью в браузере
 
 > Используй `ai-motion-director` (Режим 3 и Режим 4). Изучи `input.mp4`, опирайся на `12_PRINCIPLES.md` и `theme/DESIGN_SYSTEM.md`, собери от 4 до 7 динамичных 2.5D-акцентов строго под речь, добейся PASS в `npm run qa`, прогони `qa_frames/` через независимого субагента `motion-critic` (`references/critic-agent.md`) и отрендери MP4 через `npm run render`.
 
+### 5. Запуск студийных модулей (`v4.0`)
+
+```bash
+# Собрать интерактивный HTML-суфлёр из сценария Markdown
+python3 modules/teleprompter/build_teleprompter.py \
+  modules/teleprompter/examples/sample-script.md --out /tmp/teleprompter.html --open
+
+# Запустить USB-мост камеры и сгенерировать параметрические 33x33x33 .cube LUT
+./modules/camera-bridge/start.sh
+python3 modules/camera-bridge/generate_luts.py
+
+# Точно измерить сдвиг камеры относительно микрофона и отмастерить голос в -14 LUFS
+python3 modules/audio-editing/sync_offset.py --camera cam.mp4 --mic mic.wav
+python3 modules/audio-editing/master_voice.py raw_voice.wav --out Master_14LUFS.wav
+
+# Физически проверить липсинк (< 0.5 кадра) на открытом таймлайне DaVinci Resolve
+python3 modules/davinci-resolve/resolve_verify_sync.py
+```
+
 ---
 
 ## Совместимость с агентами
@@ -182,6 +219,11 @@ ai-motion-director/
 ├── ROADMAP.md                       # Публичная дорожная карта развития студийного стека
 ├── install.sh                       # Установщик для Codex CLI, Antigravity, Claude Code и Cursor
 ├── .github/workflows/ci.yml         # Автопроверка Bash, JS, JSON, Python и установщика в CI
+├── modules/                         # Полный студийный стек продакшна (v4.0)
+│   ├── camera-bridge/               # USB-мост камеры Sony ZV-E10, API и генератор .cube LUT
+│   ├── teleprompter/                # Интерактивный многокамерный HTML-суфлёр и зеркальный режим
+│   ├── audio-editing/               # 2-pass мастеринг -14 LUFS, 3-точечный синхрон, media_index и SFX
+│   └── davinci-resolve/             # Физическая проверка липсинка в Resolve, цветокор и Apple Vision ротоскоп
 ├── core/
 │   ├── motion-kit.js                # Кривые CustomEase, odometer, countUp, DrawSVG, 24fps зерно
 │   ├── cinema-optics.css            # Оптическая 1px-фаска, дымчатое стекло, 3-слойные тени

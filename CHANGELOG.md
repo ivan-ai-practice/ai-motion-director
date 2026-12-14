@@ -4,6 +4,17 @@ All notable changes to **AI Motion Director** are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.0.0] - 2026-12-14
+
+### Added
+- **Full Studio Production Suite (`modules/`):**
+  - `modules/teleprompter/` — Zero-dependency interactive multi-camera HTML teleprompter generator (`build_teleprompter.py`) with `[CAM A]`/`[CAM B]` cues, beam-splitter glass Mirror mode (`M`), live inline editing (`E`), and `localStorage` persistence.
+  - `modules/camera-bridge/` — USB camera control bridge (`server.py` for Sony ZV-E10 / `pysonycam`), live browser monitor, scope calibration playbook (`55–70 IRE`, `20–30° Skin Hue`, `WB G/M`), and parametric 33×33×33 `.cube` LUT generator (`generate_luts.py`).
+  - `modules/audio-editing/` — True 2-pass `-14 LUFS` / `-1.0 dBTP` voice mastering CLI (`master_voice.py`), 3-point FFT cross-correlation camera+mic sync (`sync_offset.py`), context-saving `_index/` media contact-sheet generator (`media_index.py`), and micro-SFX mixer (`sfx_mix.mjs`).
+  - `modules/davinci-resolve/` — Active-timeline physical lip-sync verifier (`resolve_verify_sync.py`, `< 0.5 frame` drift tolerance), DaVinci Resolve Scripting API & color grading playbook, and native Apple Vision neural rotoscoping (`roto_person.swift`, `roto_batch.swift`).
+- **Mode 5 in `SKILL.md`:** End-to-end studio pipeline routing from capture to graded master handoff into HyperFrames motion.
+- **Modular Installer (`install.sh --modules`):** Install the full studio suite (`--modules all`) or pick individual modules (`--modules motion`, `--modules teleprompter,audio,resolve`).
+
 ## [3.0.0] - 2026-12-14
 
 ### Added

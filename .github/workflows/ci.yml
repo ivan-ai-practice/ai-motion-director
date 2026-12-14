@@ -56,15 +56,29 @@ jobs:
             echo "No Python files yet"
           fi
 
-      - name: Smoke-test installer
+      - name: Smoke-test installer & studio CLI modules
         run: |
           chmod +x install.sh scripts/new-project.sh
-          ./install.sh --target all --project /tmp/ci-skill-test
+          ./install.sh --target all --modules all --project /tmp/ci-skill-test
           test -f /tmp/ci-skill-test/.codex/skills/ai-motion-director/SKILL.md
+          test -f /tmp/ci-skill-test/.codex/skills/ai-motion-director/modules/teleprompter/build_teleprompter.py
+          test -f /tmp/ci-skill-test/.codex/skills/ai-motion-director/modules/camera-bridge/server.py
+          test -f /tmp/ci-skill-test/.codex/skills/ai-motion-director/modules/audio-editing/master_voice.py
+          test -f /tmp/ci-skill-test/.codex/skills/ai-motion-director/modules/davinci-resolve/resolve_verify_sync.py
           test -f /tmp/ci-skill-test/.agents/skills/ai-motion-director/SKILL.md
           test -f /tmp/ci-skill-test/.claude/skills/ai-motion-director/SKILL.md
           test -f /tmp/ci-skill-test/.cursor/skills/ai-motion-director/SKILL.md
           test -f /tmp/ci-skill-test/.cursor/rules/ai-motion-director.mdc
+
+          ./install.sh --target codex --modules motion --project /tmp/ci-motion-only
+          test -f /tmp/ci-motion-only/.codex/skills/ai-motion-director/SKILL.md
+          test ! -d /tmp/ci-motion-only/.codex/skills/ai-motion-director/modules
+
+          python3 modules/teleprompter/build_teleprompter.py \
+            modules/teleprompter/examples/sample-script.md \
+            --out /tmp/ci-teleprompter.html --mirror
+          test -s /tmp/ci-teleprompter.html
+
           ./scripts/new-project.sh /tmp/ci-motion-proj --format shorts --theme signal-orange
           test -f /tmp/ci-motion-proj/index.html
           test -f /tmp/ci-motion-proj/index.motion.json
