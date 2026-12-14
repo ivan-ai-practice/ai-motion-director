@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check Bash script syntax
+        run: |
+          find . -maxdepth 4 -name "*.sh" -not -path "./node_modules/*" -print0 | xargs -0 -n1 bash -n
+
+      - name: Check JavaScript / MJS syntax
+        run: |
+          find core scripts modules -type f \( -name "*.js" -o -name "*.mjs" \) 2>/dev/null | while read -r f; do
+            echo "Checking $f"
+            node --check "$f"
+          done
+
+      - name: Validate JSON files
+        run: |
+          python3 - <<'EOF'
+          import glob, json, sys
+          files = [p for p in glob.glob("**/*.json", recursive=True) if "node_modules" not in p]
+          for path in sorted(files):
+              with open(path, "r", encoding="utf-8") as fh:
+                  json.load(fh)
+              print(f"OK JSON: {path}")
+          EOF
+
+      - name: Check Python syntax
+        run: |
+          python_files=$(find modules scripts -type f -name "*.py" 2>/dev/null || true)
+          if [ -n "$python_files" ]; then
+            echo "$python_files" | xargs python3 -m py_compile
+            echo "OK Python compile"
+          else
+            echo "No Python files yet"
+          fi
+
+      - name: Smoke-test installer
+        run: |
+          chmod +x install.sh scripts/new-project.sh
+          ./install.sh --target all --project /tmp/ci-skill-test
+          test -f /tmp/ci-skill-test/.codex/skills/ai-motion-director/SKILL.md
+          test -f /tmp/ci-skill-test/.agents/skills/ai-motion-director/SKILL.md
+          test -f /tmp/ci-skill-test/.claude/skills/ai-motion-director/SKILL.md
+          test -f /tmp/ci-skill-test/.cursor/skills/ai-motion-director/SKILL.md
+          test -f /tmp/ci-skill-test/.cursor/rules/ai-motion-director.mdc
+          ./scripts/new-project.sh /tmp/ci-motion-proj --format shorts --theme signal-orange
+          test -f /tmp/ci-motion-proj/index.html
+          test -f /tmp/ci-motion-proj/index.motion.json
+          test -f /tmp/ci-motion-proj/core/motion-kit.js
+
+      - name: Verify no personal absolute paths leaked
+        run: |
+          if grep -rnE '(/Users/[a-zA-Z0-9._-]+/|/home/[a-zA-Z0-9._-]+/)' \
+            SKILL.md AGENTS.md README.md README.ru.md install.sh core scripts modules templates themes 2>/dev/null; then
+            echo "ERROR: Found hardcoded personal user path!"
+            exit 1
+          fi
+          echo "OK: Zero hardcoded personal paths"

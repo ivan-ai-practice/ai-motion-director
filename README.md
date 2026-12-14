@@ -14,11 +14,23 @@
 </p>
 
 <p align="center">
+  <img src="https://img.shields.io/badge/Version-v3.0.0-FF4D15?style=flat-square&labelColor=141414" alt="Version v3.0.0" />
   <img src="https://img.shields.io/badge/Stack-HTML%20%2B%20GSAP%20%2B%20HyperFrames-FF4D15?style=flat-square&labelColor=141414" alt="Stack" />
   <img src="https://img.shields.io/badge/Themes-4%20Built--in%20%2B%20Custom-141414?style=flat-square" alt="Themes" />
-  <img src="https://img.shields.io/badge/Agents-Antigravity%20%7C%20Claude%20Code%20%7C%20Codex%20CLI%20%7C%20Cursor-141414?style=flat-square" alt="Agents" />
+  <img src="https://img.shields.io/badge/Agents-Codex%20CLI%20%7C%20Antigravity%20%7C%20Claude%20Code%20%7C%20Cursor-141414?style=flat-square" alt="Agents" />
+  <a href="https://github.com/ivan-ai-practice/ai-motion-director/actions/workflows/ci.yml"><img src="https://github.com/ivan-ai-practice/ai-motion-director/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <img src="https://img.shields.io/badge/License-MIT-FF4D15?style=flat-square&labelColor=141414" alt="MIT License" />
 </p>
+
+---
+
+## Why I Build This · Maintainer's Story
+
+Before running my own YouTube channel, I spent several years working professionally in a video production studio. I built **AI Motion Director** as a personal open-source project because I needed tools that hold up under real weekly production deadlines — not toy demos.
+
+It started with simple script-driven title templates, grew into full motion-graphics accompaniment rendered for my own YouTube episodes, and is now evolving into a complete open-source AI studio workflow (see [ROADMAP.md](./ROADMAP.md)): from USB camera calibration, teleprompter scripts, and broadcast audio mastering to DaVinci Resolve timeline sync, color grading, and HyperFrames-native 2.5D motion.
+
+I actively maintain and refine every rule, curve, and QA gate on real shoots and multi-camera edits so other creators, editors, and coding-agent users (**OpenAI Codex**, Antigravity, Claude Code, Cursor) can build studio-grade video pipelines locally and reproducibly.
 
 ---
 
@@ -164,12 +176,23 @@ Drop your raw clip into `../my-short/input.mp4` and prompt:
 ```text
 ai-motion-director/
 ├── SKILL.md                         # Core Agent Skill (Art-Director Freedom + 4 Modes)
-├── install.sh                       # Installer for Antigravity, Claude Code, Codex CLI & Cursor
+├── AGENTS.md                        # Repository guide & checks for Codex and coding agents
+├── CHANGELOG.md                     # Version history (v2.0 -> v3.0+)
+├── ROADMAP.md                       # Public roadmap toward the full studio production suite
+├── install.sh                       # Installer for Codex CLI, Antigravity, Claude Code & Cursor
+├── .github/workflows/ci.yml         # Automated Bash/JS/JSON/Python/installer CI checks
+├── core/
+│   ├── motion-kit.js                # CustomEase curves, odometer, countUp, DrawSVG, 24fps grain
+│   ├── cinema-optics.css            # Optical 1px bevels, smoked glass, 3-layer shadows
+│   └── iso-primitives.js            # Procedural 30-degree SVG isometry & Bezier connectors
 ├── assets/
-│   ├── demo-shorts.gif              # Real 18fps 3-act GIF rendered from templates/shorts-9x16/index.html
+│   ├── demo-shorts.gif              # Real 20fps 3-act GIF rendered from templates/shorts-9x16
+│   ├── fonts/                       # Offline OFL Cyrillic+Latin Manrope & Unbounded (.woff2)
+│   ├── sfx/                         # 5 dry studio micro-SFX WAVs (whoosh, pop, click, tick, paper)
 │   ├── en/                          # English banners, 4-theme showcase, workflow & safe-zone diagrams
 │   └── ru/                          # Russian banners, 4-theme showcase, workflow & safe-zone diagrams
 ├── references/
+│   ├── hyperframes-contract.md      # Official HyperFrames v3 sub-composition, blur & check contract
 │   ├── 12-principles.md             # 12 Motion Graphics Principles + virtual #cam choreography
 │   ├── best-practices.md            # 12 concrete motion & Chromium 2.5D guardrails
 │   ├── critic-agent.md              # Independent Motion Critic subagent prompt & JSON schema
@@ -181,10 +204,10 @@ ai-motion-director/
 │   ├── olive-isometry/              # Warm olive-graphite matte ink documentary system
 │   └── cobalt-archive/              # Royal cobalt & archival paper essay system
 ├── templates/
-│   ├── shorts-9x16/                 # Working 3-act 1080x1920 2.5D HyperFrames starter
-│   └── youtube-16x9/                # Working 1920x1080 2.5D HyperFrames starter
+│   ├── shorts-9x16/                 # 3-act 1080x1920 HyperFrames starter + compositions/ + index.motion.json
+│   └── youtube-16x9/                # 3-act 1920x1080 HyperFrames starter + compositions/ + index.motion.json
 └── scripts/
-    ├── new-project.sh               # Scaffolds an isolated folder with format, theme & qa_frames.mjs
+    ├── new-project.sh               # Scaffolds an isolated folder with format, theme, core/ & assets/
     ├── deconstruct_ref.sh           # Extracts storyboard, cut keyframes & waveform from any ref.mp4
     └── qa_frames.mjs                # Headless Chromium audit (safe zones, >=36px, blur-in-3D, CDN)
 ```

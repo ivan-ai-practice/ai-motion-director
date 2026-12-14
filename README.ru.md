@@ -13,6 +13,22 @@
   <a href="./README.ru.md"><strong>Русский</strong></a>
 </p>
 
+<p align="center">
+  <img src="https://img.shields.io/badge/Version-v3.0.0-FF4D15?style=flat-square&labelColor=141414" alt="Версия v3.0.0" />
+  <a href="https://github.com/ivan-ai-practice/ai-motion-director/actions/workflows/ci.yml"><img src="https://github.com/ivan-ai-practice/ai-motion-director/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <img src="https://img.shields.io/badge/License-MIT-FF4D15?style=flat-square&labelColor=141414" alt="Лицензия MIT" />
+</p>
+
+---
+
+## Почему я развиваю этот проект
+
+До запуска своего YouTube-канала я несколько лет профессионально работал на видеостудии. **AI Motion Director** вырос из моих реальных рабочих задач, а не из учебных шаблонов.
+
+Всё начиналось со скриптов для автоматизации готовых титров, затем выросло в полноценное моушен-сопровождение, на котором собираются мои выпуски, а сейчас проект развивается в открытую студийную систему полного цикла (подробный план в [ROADMAP.md](./ROADMAP.md)). Внутри сходятся настройка камеры, суфлёр, вещательная обработка звука, цветокоррекция и работа с DaVinci Resolve, а сверху ложится HyperFrames-моушен.
+
+Я постоянно поддерживаю и проверяю этот репозиторий на живых съёмках и реальном монтаже, чтобы любой автор, монтажёр и ИИ-агент (**OpenAI Codex**, Antigravity, Claude Code, Cursor) мог собирать ролики студийного уровня локально и воспроизводимо.
+
 ---
 
 ## Живой пример прямо из HyperFrames-нативного 3-актного стартера
@@ -161,12 +177,23 @@ npm run preview  # Живое превью в браузере
 ```text
 ai-motion-director/
 ├── SKILL.md                         # Главный навык (свобода арт-дирекшена и 4 режима)
-├── install.sh                       # Установщик для Antigravity, Claude Code, Codex CLI и Cursor
+├── AGENTS.md                        # Инструкции и проверки репозитория для Codex и агентов
+├── CHANGELOG.md                     # История версий (v2.0 -> v3.0+)
+├── ROADMAP.md                       # Публичная дорожная карта развития студийного стека
+├── install.sh                       # Установщик для Codex CLI, Antigravity, Claude Code и Cursor
+├── .github/workflows/ci.yml         # Автопроверка Bash, JS, JSON, Python и установщика в CI
+├── core/
+│   ├── motion-kit.js                # Кривые CustomEase, odometer, countUp, DrawSVG, 24fps зерно
+│   ├── cinema-optics.css            # Оптическая 1px-фаска, дымчатое стекло, 3-слойные тени
+│   └── iso-primitives.js            # Процедурная 30-градусная SVG-изометрия и дуги Безье
 ├── assets/
-│   ├── demo-shorts.gif              # Живой 18fps 3-актный рендер из templates/shorts-9x16/index.html
+│   ├── demo-shorts.gif              # Живой 20fps 3-актный рендер из templates/shorts-9x16
+│   ├── fonts/                       # Локальные OFL-шрифты Manrope и Unbounded (.woff2)
+│   ├── sfx/                         # 5 сухих студийных микро-SFX WAV (whoosh, pop, click, tick, paper)
 │   ├── en/                          # Английские баннеры, витрина 4 тем и схемы
 │   └── ru/                          # Русские баннеры, витрина 4 тем и схемы
 ├── references/
+│   ├── hyperframes-contract.md      # Официальный контракт HyperFrames v3, блюра и check
 │   ├── 12-principles.md             # 12 принципов моушен-графики и живая камера #cam
 │   ├── best-practices.md            # 12 правил 2.5D-моушена и Chromium
 │   ├── critic-agent.md              # Промпт и JSON-контракт независимого критика motion-critic
@@ -178,10 +205,10 @@ ai-motion-director/
 │   ├── olive-isometry/              # Тёплая матовая изометрия с жирной обводкой
 │   └── cobalt-archive/              # Глубокий кобальт и архивная бумага
 ├── templates/
-│   ├── shorts-9x16/                 # 3-актный шаблон Shorts 1080x1920 с подключённой theme/theme.css
-│   └── youtube-16x9/                # Шаблон YouTube 1920x1080 с подключённой theme/theme.css
+│   ├── shorts-9x16/                 # 3-актный шаблон Shorts 1080x1920 с compositions/ и index.motion.json
+│   └── youtube-16x9/                # 3-актный шаблон YouTube 1920x1080 с compositions/ и index.motion.json
 └── scripts/
-    ├── new-project.sh               # Создаёт изолированную папку с шаблоном, темой и qa_frames.mjs
+    ├── new-project.sh               # Создаёт изолированную папку с шаблоном, темой, core/ и assets/
     ├── deconstruct_ref.sh           # Вытаскивает сториборд, кадры склеек и аудиоволну из ref.mp4
     └── qa_frames.mjs                # Автопроверка в Chromium (safe-зоны, >=36px, blur в 3D, CDN)
 ```
